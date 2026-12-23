@@ -2,6 +2,9 @@ import { Accordion, ButtonLink, Text } from "@quoin-ui/react";
 import type { ReactNode } from "react";
 import { Code, PageHeader } from "../parts";
 
+/** This site also hosts the registry, so the address is right wherever it is deployed. */
+const registryUrl = `${new URL("r/", document.baseURI).href}{name}.json`;
+
 function Step({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-10 flex flex-col gap-3">
@@ -45,7 +48,7 @@ export function StartPage() {
           Add the registry to components.json once, then use the shadcn CLI.
         </Text>
         <Code>{`"registries": {
-  "@quoin": "https://your-docs-domain.com/r/{name}.json"
+  "@quoin": "${registryUrl}"
 }`}</Code>
         <Code>npx shadcn@latest add @quoin/data-table</Code>
       </Step>

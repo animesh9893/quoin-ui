@@ -3,6 +3,8 @@
 A design system for all your sites and apps: themes, components, page blocks and multi-step flows.
 React and Tailwind CSS v4 on the web, React Native on mobile, one source of design tokens.
 
+[Showcase](https://animesh9893.github.io/quoin-ui/)
+
 ## Run it
 
 ```bash
@@ -41,10 +43,10 @@ Its doc comment shows how.
 
 ### Copy blocks and flows
 
-Host `apps/docs/dist` anywhere, then add the registry to the site's `components.json`:
+Add the registry to the site's `components.json`:
 
 ```json
-{ "registries": { "@quoin": "https://your-docs-domain.com/r/{name}.json" } }
+{ "registries": { "@quoin": "https://animesh9893.github.io/quoin-ui/r/{name}.json" } }
 ```
 
 ```bash
@@ -77,7 +79,7 @@ Styled with [Uniwind](https://docs.uniwind.dev) (Tailwind v4 for React Native). 
    the package scope, and run `npm login`.
 2. `pnpm version-packages` applies pending changesets. The first one is ready and sets 0.1.0.
 3. `pnpm release` runs every check, then publishes.
-4. Rebuild and redeploy `apps/docs`, so the registry points at the new version.
+4. Push to `main`. The showcase and registry redeploy with the new version.
 
 For later changes, run `pnpm changeset` and describe what changed. All four packages share a version.
 
