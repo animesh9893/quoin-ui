@@ -2,7 +2,7 @@
 
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
-import { cn } from "@quoin-ui/core";
+import { cn } from "@animesh9893/quoin-core";
 import { useId, type ReactNode } from "react";
 import { disabledStyle, focusRing } from "./styles";
 

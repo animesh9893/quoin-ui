@@ -1,4 +1,4 @@
-import { cn, type Tone } from "@quoin-ui/core";
+import { cn, type Tone } from "@animesh9893/quoin-core";
 import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 

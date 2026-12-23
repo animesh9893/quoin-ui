@@ -1,7 +1,7 @@
 "use client";
 
 import { Slider as BaseSlider } from "@base-ui/react/slider";
-import { cn } from "@quoin-ui/core";
+import { cn } from "@animesh9893/quoin-core";
 
 export interface SliderProps {
   label: string;

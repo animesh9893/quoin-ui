@@ -14,7 +14,7 @@ const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 
 const readJson = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
 const reactPkg = readJson("packages/react/package.json");
-const versions = { ...reactPkg.dependencies, "@quoin-ui/core": `^${reactPkg.version}`, "@quoin-ui/react": `^${reactPkg.version}` };
+const versions = { ...reactPkg.dependencies, "@animesh9893/quoin-core": `^${reactPkg.version}`, "@animesh9893/quoin-react": `^${reactPkg.version}` };
 
 const title = (name) => name.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
 
@@ -56,8 +56,8 @@ const setup = {
   type: "registry:item",
   title: "Quoin setup",
   description: "Installs the packages and imports the themes into your global stylesheet.",
-  dependencies: ["@quoin-ui/react", "@quoin-ui/core"].map((n) => `${n}@${versions[n]}`),
-  css: { '@import "@quoin-ui/react/styles.css"': {} },
+  dependencies: ["@animesh9893/quoin-react", "@animesh9893/quoin-core"].map((n) => `${n}@${versions[n]}`),
+  css: { '@import "@animesh9893/quoin-react/styles.css"': {} },
 };
 
 const themeItems = themes.map((theme) => {

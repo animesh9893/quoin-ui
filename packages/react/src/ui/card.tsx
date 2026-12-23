@@ -1,4 +1,4 @@
-import { cardRecipe, cn } from "@quoin-ui/core";
+import { cardRecipe, cn } from "@animesh9893/quoin-core";
 import type { ComponentProps } from "react";
 
 export function Card({ className, ...props }: ComponentProps<"div">) {

@@ -1,4 +1,4 @@
-import { cn } from "@quoin-ui/core";
+import { cn } from "@animesh9893/quoin-core";
 import {
   Alert,
   Avatar,
@@ -20,7 +20,7 @@ import {
   Separator,
   Switch,
   useToast,
-} from "@quoin-ui/react";
+} from "@animesh9893/quoin-react";
 import { ArrowRight, Copy, Minus, MoreHorizontal, Pause, Plus, Trash2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { countries } from "./data";

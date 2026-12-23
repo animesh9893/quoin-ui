@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import { cn } from "@quoin-ui/core";
+import { cn } from "@animesh9893/quoin-core";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "./button";

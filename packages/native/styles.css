@@ -1,4 +1,4 @@
 /* Import after `@import "tailwindcss"` and `@import "uniwind"`. */
-@import "@quoin-ui/tokens/native.css";
-@import "@quoin-ui/core/styles.css";
+@import "@animesh9893/quoin-tokens/native.css";
+@import "@animesh9893/quoin-core/styles.css";
 @source "./dist/**/*.js";

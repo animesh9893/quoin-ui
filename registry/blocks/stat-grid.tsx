@@ -1,4 +1,4 @@
-import { Badge } from "@quoin-ui/react";
+import { Badge } from "@animesh9893/quoin-react";
 
 export interface Stat {
   label: string;

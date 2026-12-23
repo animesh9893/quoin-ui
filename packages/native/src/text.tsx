@@ -1,4 +1,4 @@
-import { cn, textRecipe, type TextVariants } from "@quoin-ui/core";
+import { cn, textRecipe, type TextVariants } from "@animesh9893/quoin-core";
 import { Text as RNText, type TextProps as RNTextProps } from "react-native";
 
 export interface TextProps extends RNTextProps, TextVariants {}

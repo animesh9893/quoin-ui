@@ -1,5 +1,5 @@
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
-import { avatarLabelRecipe, avatarRecipe, cn, type AvatarVariants } from "@quoin-ui/core";
+import { avatarLabelRecipe, avatarRecipe, cn, type AvatarVariants } from "@animesh9893/quoin-core";
 
 export interface AvatarProps extends AvatarVariants {
   name: string;

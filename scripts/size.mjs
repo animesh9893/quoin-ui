@@ -6,11 +6,11 @@ import { build } from "esbuild";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cases = [
-  ["Button", `export { Button } from "@quoin-ui/react"`, 16],
-  ["Badge + Card", `export { Badge, Card } from "@quoin-ui/react"`, 11],
-  ["Dialog", `export { Dialog, DialogContent } from "@quoin-ui/react"`, 40],
-  ["useFlow", `export { useFlow } from "@quoin-ui/core/react"`, 2],
-  ["Everything", `export * from "@quoin-ui/react"`, 155],
+  ["Button", `export { Button } from "@animesh9893/quoin-react"`, 16],
+  ["Badge + Card", `export { Badge, Card } from "@animesh9893/quoin-react"`, 11],
+  ["Dialog", `export { Dialog, DialogContent } from "@animesh9893/quoin-react"`, 40],
+  ["useFlow", `export { useFlow } from "@animesh9893/quoin-core/react"`, 2],
+  ["Everything", `export * from "@animesh9893/quoin-react"`, 155],
 ];
 
 let failed = false;

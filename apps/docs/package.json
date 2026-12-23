@@ -11,9 +11,9 @@
   "dependencies": {
     "@fontsource-variable/martian-mono": "^5.3.1",
     "@fontsource-variable/mona-sans": "^5.3.1",
-    "@quoin-ui/core": "workspace:*",
-    "@quoin-ui/react": "workspace:*",
-    "@quoin-ui/tokens": "workspace:*",
+    "@animesh9893/quoin-core": "workspace:*",
+    "@animesh9893/quoin-react": "workspace:*",
+    "@animesh9893/quoin-tokens": "workspace:*",
     "lucide-react": "^1.96.0",
     "react": "catalog:",
     "react-dom": "catalog:",

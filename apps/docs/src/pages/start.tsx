@@ -1,4 +1,4 @@
-import { Accordion, ButtonLink, Text } from "@quoin-ui/react";
+import { Accordion, ButtonLink, Text } from "@animesh9893/quoin-react";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Code } from "../parts";
@@ -48,15 +48,15 @@ export function StartPage() {
         </Text>
         <div className="grid gap-8 md:grid-cols-2">
           <Step title="Install the package">
-            <Code>npm install @quoin-ui/react</Code>
+            <Code>npm install @animesh9893/quoin-react</Code>
             <Code>{`/* app.css */
 @import "tailwindcss";
-@import "@quoin-ui/react/styles.css";`}</Code>
+@import "@animesh9893/quoin-react/styles.css";`}</Code>
           </Step>
           <Step title="Wrap your app">
             <Code>{`import {
   ThemeProvider, ToastProvider,
-} from "@quoin-ui/react";
+} from "@animesh9893/quoin-react";
 
 <ThemeProvider theme="moss">
   <ToastProvider>{children}</ToastProvider>

@@ -1,4 +1,4 @@
-import { cn } from "@quoin-ui/core";
+import { cn } from "@animesh9893/quoin-core";
 import type { ComponentProps } from "react";
 
 /** Size it to match the content it stands in for, so nothing jumps on load. */

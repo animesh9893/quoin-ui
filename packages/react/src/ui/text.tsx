@@ -1,4 +1,4 @@
-import { cn, textRecipe, type TextVariants } from "@quoin-ui/core";
+import { cn, textRecipe, type TextVariants } from "@animesh9893/quoin-core";
 import type { ComponentProps, ElementType, Ref } from "react";
 
 export interface TextProps extends Omit<ComponentProps<"p">, "ref">, TextVariants {

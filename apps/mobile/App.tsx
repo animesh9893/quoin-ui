@@ -1,7 +1,7 @@
 import "./global.css";
 
-import { useFlow } from "@quoin-ui/core/react";
-import { Alert, Badge, Button, Card, RadioGroup, setTheme, Stepper, Switch, Text, TextField } from "@quoin-ui/native";
+import { useFlow } from "@animesh9893/quoin-core/react";
+import { Alert, Badge, Button, Card, RadioGroup, setTheme, Stepper, Switch, Text, TextField } from "@animesh9893/quoin-native";
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
 import { SafeAreaView, ScrollView, View } from "react-native";

@@ -1,6 +1,6 @@
-import { contrast, createTheme, themes, themeToCss, toCssColor, type Theme } from "@quoin-ui/tokens";
-import { Alert, Badge, Button, Field, Input, Progress, Slider, Switch, Text, useTheme } from "@quoin-ui/react";
-import { cn } from "@quoin-ui/core";
+import { contrast, createTheme, themes, themeToCss, toCssColor, type Theme } from "@animesh9893/quoin-tokens";
+import { Alert, Badge, Button, Field, Input, Progress, Slider, Switch, Text, useTheme } from "@animesh9893/quoin-react";
+import { cn } from "@animesh9893/quoin-core";
 import { useMemo, useState, type CSSProperties } from "react";
 import { Code, PageHeader } from "../parts";
 

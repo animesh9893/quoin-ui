@@ -1,7 +1,7 @@
 "use client";
 
 import { Toast } from "@base-ui/react/toast";
-import { cn } from "@quoin-ui/core";
+import { cn } from "@animesh9893/quoin-core";
 import { X } from "lucide-react";
 import { useMemo, type ReactNode } from "react";
 import { Button } from "./button";

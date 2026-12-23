@@ -1,4 +1,4 @@
-import { Badge, Button, useToast } from "@quoin-ui/react";
+import { Badge, Button, useToast } from "@animesh9893/quoin-react";
 import { FileText, Home, Users } from "lucide-react";
 import { useState } from "react";
 import { AppShell } from "registry/blocks/app-shell";

@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { cn } from "@quoin-ui/core";
+import { cn } from "@animesh9893/quoin-core";
 import type { ComponentProps, ReactNode } from "react";
 import { optionStyle, popupStyle } from "./styles";
 

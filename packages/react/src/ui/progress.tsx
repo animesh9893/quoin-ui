@@ -1,5 +1,5 @@
 import { Progress as BaseProgress } from "@base-ui/react/progress";
-import { cn, progressFillRecipe, progressTrackRecipe } from "@quoin-ui/core";
+import { cn, progressFillRecipe, progressTrackRecipe } from "@animesh9893/quoin-core";
 
 export interface ProgressProps {
   /** 0–100, or `null` while the amount is unknown. */

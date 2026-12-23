@@ -44,7 +44,7 @@ import {
   Textarea,
   Tooltip,
   useToast,
-} from "@quoin-ui/react";
+} from "@animesh9893/quoin-react";
 import { Archive, Copy, Inbox, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { countries } from "../data";

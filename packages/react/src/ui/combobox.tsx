@@ -1,7 +1,7 @@
 "use client";
 
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
-import { cn, inputRecipe } from "@quoin-ui/core";
+import { cn, inputRecipe } from "@animesh9893/quoin-core";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { inputStyle } from "./input";
 import type { SelectOption } from "./select";

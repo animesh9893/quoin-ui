@@ -1,4 +1,4 @@
-import { cn } from "@quoin-ui/core";
+import { cn } from "@animesh9893/quoin-core";
 import type { ComponentProps } from "react";
 
 /** Scrolls sideways inside its own box, so wide tables never stretch the page. */

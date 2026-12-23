@@ -2,7 +2,7 @@
 
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
-import { cn } from "@quoin-ui/core";
+import { cn } from "@animesh9893/quoin-core";
 import type { ReactNode } from "react";
 import { SlidingIndicator } from "./sliding-indicator";
 import { focusRing } from "./styles";

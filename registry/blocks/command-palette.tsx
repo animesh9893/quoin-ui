@@ -2,7 +2,7 @@
 
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog } from "@base-ui/react/dialog";
-import { Kbd } from "@quoin-ui/react";
+import { Kbd } from "@animesh9893/quoin-react";
 import { Search } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 

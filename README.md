@@ -17,16 +17,16 @@ pnpm --filter mobile start   # React Native example (Expo)
 ## Use it on a site
 
 ```bash
-npm install @quoin-ui/react
+npm install @animesh9893/quoin-react
 ```
 
 ```css
 @import "tailwindcss";
-@import "@quoin-ui/react/styles.css";
+@import "@animesh9893/quoin-react/styles.css";
 ```
 
 ```tsx
-import { Button, Field, Input, ThemeProvider, ToastProvider } from "@quoin-ui/react";
+import { Button, Field, Input, ThemeProvider, ToastProvider } from "@animesh9893/quoin-react";
 
 <ThemeProvider theme="moss" mode="system">
   <ToastProvider>
@@ -58,7 +58,7 @@ Every component is available the same way (`@quoin/button`) if a site needs to t
 ## Add a theme for a new site
 
 ```ts
-import { createTheme, themeToCss } from "@quoin-ui/tokens";
+import { createTheme, themeToCss } from "@animesh9893/quoin-tokens";
 
 const harbour = createTheme({
   name: "harbour",

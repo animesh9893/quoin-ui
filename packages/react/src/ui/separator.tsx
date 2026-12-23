@@ -1,5 +1,5 @@
 import { Separator as BaseSeparator } from "@base-ui/react/separator";
-import { cn } from "@quoin-ui/core";
+import { cn } from "@animesh9893/quoin-core";
 
 export interface SeparatorProps {
   orientation?: "horizontal" | "vertical";

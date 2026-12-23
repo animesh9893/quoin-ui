@@ -1,5 +1,5 @@
-import { cn } from "@quoin-ui/core";
-import { Button, Text, useToast } from "@quoin-ui/react";
+import { cn } from "@animesh9893/quoin-core";
+import { Button, Text, useToast } from "@animesh9893/quoin-react";
 import { Check, Copy } from "lucide-react";
 import { useState, type ReactNode } from "react";
 

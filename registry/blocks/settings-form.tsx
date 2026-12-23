@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Field, Input, Select, Switch, Text, Textarea, useToast } from "@quoin-ui/react";
+import { Button, Field, Input, Select, Switch, Text, Textarea, useToast } from "@animesh9893/quoin-react";
 import { useState, type ReactNode } from "react";
 
 export interface ProfileSettings {

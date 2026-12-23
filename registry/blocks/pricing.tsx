@@ -1,7 +1,7 @@
 "use client";
 
-import { cn } from "@quoin-ui/core";
-import { Badge, Button, Card, SegmentedControl, Text } from "@quoin-ui/react";
+import { cn } from "@animesh9893/quoin-core";
+import { Badge, Button, Card, SegmentedControl, Text } from "@animesh9893/quoin-react";
 import { Check } from "lucide-react";
 import { useState } from "react";
 

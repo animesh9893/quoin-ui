@@ -1,4 +1,4 @@
-# @quoin-ui/react
+# @animesh9893/quoin-react
 
 ## 0.1.0
 
@@ -9,5 +9,5 @@
 ### Patch Changes
 
 - Updated dependencies [1033ba0]
-  - @quoin-ui/tokens@0.1.0
-  - @quoin-ui/core@0.1.0
+  - @animesh9893/quoin-tokens@0.1.0
+  - @animesh9893/quoin-core@0.1.0

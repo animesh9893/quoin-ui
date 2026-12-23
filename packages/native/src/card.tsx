@@ -1,4 +1,4 @@
-import { cardRecipe, cn } from "@quoin-ui/core";
+import { cardRecipe, cn } from "@animesh9893/quoin-core";
 import { View, type ViewProps } from "react-native";
 
 export function Card({ className, ...props }: ViewProps) {

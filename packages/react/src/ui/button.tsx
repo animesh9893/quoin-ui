@@ -2,7 +2,7 @@
 
 import { Button as BaseButton } from "@base-ui/react/button";
 import { useRender } from "@base-ui/react/use-render";
-import { buttonLabelRecipe, buttonRecipe, cn, type ButtonVariants } from "@quoin-ui/core";
+import { buttonLabelRecipe, buttonRecipe, cn, type ButtonVariants } from "@animesh9893/quoin-core";
 import type { ComponentProps } from "react";
 import { Spinner } from "./spinner";
 import { disabledStyle, focusRing } from "./styles";

@@ -1,6 +1,6 @@
 import { Field as BaseField } from "@base-ui/react/field";
 import { Input as BaseInput } from "@base-ui/react/input";
-import { cn, inputRecipe, type InputVariants } from "@quoin-ui/core";
+import { cn, inputRecipe, type InputVariants } from "@animesh9893/quoin-core";
 import type { ComponentProps } from "react";
 import { disabledStyle } from "./styles";
 

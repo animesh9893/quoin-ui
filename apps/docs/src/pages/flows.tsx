@@ -1,4 +1,4 @@
-import { Alert, useToast } from "@quoin-ui/react";
+import { Alert, useToast } from "@animesh9893/quoin-react";
 import { useRef } from "react";
 import { Checkout } from "registry/flows/checkout";
 import { Onboarding } from "registry/flows/onboarding";

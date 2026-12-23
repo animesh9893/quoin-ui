@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, Field, Input, Separator, Text } from "@quoin-ui/react";
+import { Alert, Button, Field, Input, Separator, Text } from "@animesh9893/quoin-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 
 export interface SignInProps {

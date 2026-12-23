@@ -1,4 +1,4 @@
-# @quoin-ui/core
+# @animesh9893/quoin-core
 
 ## 0.1.0
 

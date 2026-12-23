@@ -1,4 +1,4 @@
-# @quoin-ui/tokens
+# @animesh9893/quoin-tokens
 
 ## 0.1.0
 

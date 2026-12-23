@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertDialog } from "@base-ui/react/alert-dialog";
-import { cn } from "@quoin-ui/core";
+import { cn } from "@animesh9893/quoin-core";
 import { useState, type ReactElement, type ReactNode } from "react";
 import { Button } from "./button";
 import { Field } from "./field";

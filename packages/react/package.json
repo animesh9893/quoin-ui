@@ -1,5 +1,5 @@
 {
-  "name": "@quoin-ui/react",
+  "name": "@animesh9893/quoin-react",
   "version": "0.1.0",
   "description": "Quoin UI web components for React and Tailwind CSS v4",
   "license": "MIT",
@@ -35,8 +35,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
-    "@quoin-ui/core": "workspace:^",
-    "@quoin-ui/tokens": "workspace:^",
+    "@animesh9893/quoin-core": "workspace:^",
+    "@animesh9893/quoin-tokens": "workspace:^",
     "lucide-react": "^1.96.0"
   },
   "peerDependencies": {

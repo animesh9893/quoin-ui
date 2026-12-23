@@ -1,6 +1,6 @@
-import { cn } from "@quoin-ui/core";
-import { Button, Kbd, SlidingIndicator, Tooltip, useTheme } from "@quoin-ui/react";
-import { themes, toCssColor } from "@quoin-ui/tokens";
+import { cn } from "@animesh9893/quoin-core";
+import { Button, Kbd, SlidingIndicator, Tooltip, useTheme } from "@animesh9893/quoin-react";
+import { themes, toCssColor } from "@animesh9893/quoin-tokens";
 import { Blocks, Component, Home, Moon, Palette, Search, Sun, Workflow } from "lucide-react";
 import { useEffect, useState, type ReactElement, type ReactNode } from "react";
 import { CommandPalette } from "registry/blocks/command-palette";

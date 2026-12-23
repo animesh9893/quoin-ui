@@ -1,8 +1,8 @@
 "use client";
 
-import { cn } from "@quoin-ui/core";
-import type { UseFlow } from "@quoin-ui/core/react";
-import { Alert, Button, Stepper, Text } from "@quoin-ui/react";
+import { cn } from "@animesh9893/quoin-core";
+import type { UseFlow } from "@animesh9893/quoin-core/react";
+import { Alert, Button, Stepper, Text } from "@animesh9893/quoin-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export interface FlowFrameProps<Data> {

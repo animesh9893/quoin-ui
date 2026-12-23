@@ -1,4 +1,4 @@
-import { avatarLabelRecipe, avatarRecipe, cn, type AvatarVariants } from "@quoin-ui/core";
+import { avatarLabelRecipe, avatarRecipe, cn, type AvatarVariants } from "@animesh9893/quoin-core";
 import { useState } from "react";
 import { Image, Text, View } from "react-native";
 

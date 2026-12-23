@@ -1,7 +1,7 @@
 "use client";
 
 import { Select as BaseSelect } from "@base-ui/react/select";
-import { cn, inputRecipe, type InputVariants } from "@quoin-ui/core";
+import { cn, inputRecipe, type InputVariants } from "@animesh9893/quoin-core";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { inputStyle } from "./input";
 import { optionStyle, popupStyle } from "./styles";

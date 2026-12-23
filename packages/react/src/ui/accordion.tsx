@@ -1,5 +1,5 @@
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
-import { cn } from "@quoin-ui/core";
+import { cn } from "@animesh9893/quoin-core";
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { focusRing } from "./styles";

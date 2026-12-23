@@ -1,4 +1,4 @@
-import { cn } from "@quoin-ui/core";
+import { cn } from "@animesh9893/quoin-core";
 import type { ReactNode } from "react";
 
 export interface EmptyStateProps {

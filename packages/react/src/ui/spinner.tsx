@@ -1,4 +1,4 @@
-import { cn } from "@quoin-ui/core";
+import { cn } from "@animesh9893/quoin-core";
 import type { ComponentProps } from "react";
 
 /** Decorative by default. Pass `label` when nothing nearby says that something is loading. */

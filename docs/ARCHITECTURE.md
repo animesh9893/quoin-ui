@@ -82,7 +82,7 @@ Large features get their own package, so sites that don't use them pay nothing. 
 ```
 packages/<feature>/
   src/engine.ts    state and rules, no React (like core/src/flow.ts)
-  src/react.tsx    web UI from @quoin-ui/react
+  src/react.tsx    web UI from @animesh9893/quoin-react
   src/native.tsx   native UI, when needed
 ```
 
@@ -91,13 +91,13 @@ top, and tests that never render anything.
 
 These are plans, not built yet.
 
-### Drag and drop: `@quoin-ui/dnd`
+### Drag and drop: `@animesh9893/quoin-dnd`
 
 - **Engine:** pure functions on ordered lists and trees: `move`, `insert`, `remove`. Undo is a stack of past states.
 - **Adapters:** one per platform. Wrap an existing library for pointer and touch input, and keep it out of the public API so it can be replaced.
 - **Required from day one:** moving items by keyboard, and screen reader announcements.
 
-### Form builder: `@quoin-ui/forms`, after drag and drop
+### Form builder: `@animesh9893/quoin-forms`, after drag and drop
 
 - **Schema:** a form is plain JSON with a `version` number. Stored forms outlive the code, so every schema change ships with a migration.
 - **Field registry:** each field type registers a default config, a validator, a settings panel and one renderer per platform. New field types need no change to the builder.

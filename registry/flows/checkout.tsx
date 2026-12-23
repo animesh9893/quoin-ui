@@ -1,8 +1,8 @@
 "use client";
 
-import type { FlowStep } from "@quoin-ui/core";
-import { useFlow } from "@quoin-ui/core/react";
-import { Card, Combobox, EmptyState, Field, Input, RadioGroup, Separator } from "@quoin-ui/react";
+import type { FlowStep } from "@animesh9893/quoin-core";
+import { useFlow } from "@animesh9893/quoin-core/react";
+import { Card, Combobox, EmptyState, Field, Input, RadioGroup, Separator } from "@animesh9893/quoin-react";
 import { PackageCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { FlowFrame } from "./flow-frame";

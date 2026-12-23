@@ -1,4 +1,4 @@
-import { cn, progressFillRecipe, progressTrackRecipe, textRecipe } from "@quoin-ui/core";
+import { cn, progressFillRecipe, progressTrackRecipe, textRecipe } from "@animesh9893/quoin-core";
 import { Text, View } from "react-native";
 
 export interface StepperProps {

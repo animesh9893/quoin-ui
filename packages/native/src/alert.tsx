@@ -1,4 +1,4 @@
-import { alertRecipe, alertTextRecipe, cn, type Tone } from "@quoin-ui/core";
+import { alertRecipe, alertTextRecipe, cn, type Tone } from "@animesh9893/quoin-core";
 import { Text, View } from "react-native";
 
 export interface AlertProps {

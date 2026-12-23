@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@quoin-ui/react/styles.css";
+@import "@animesh9893/quoin-react/styles.css";
 @import "@fontsource-variable/mona-sans/wdth.css";
 @import "@fontsource-variable/martian-mono";
 @source "../../../registry/blocks";

@@ -1,4 +1,4 @@
-import { buttonLabelRecipe, buttonRecipe, cn, type ButtonVariants } from "@quoin-ui/core";
+import { buttonLabelRecipe, buttonRecipe, cn, type ButtonVariants } from "@animesh9893/quoin-core";
 import type { ReactNode } from "react";
 import { ActivityIndicator, Pressable, Text, type PressableProps } from "react-native";
 

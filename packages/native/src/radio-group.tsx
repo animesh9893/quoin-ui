@@ -1,4 +1,4 @@
-import { cn, textRecipe } from "@quoin-ui/core";
+import { cn, textRecipe } from "@animesh9893/quoin-core";
 import { Pressable, Text, View } from "react-native";
 
 export interface RadioGroupProps<Value extends string> {

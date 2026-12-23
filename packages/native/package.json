@@ -1,5 +1,5 @@
 {
-  "name": "@quoin-ui/native",
+  "name": "@animesh9893/quoin-native",
   "version": "0.1.0",
   "description": "Quoin UI components for React Native, styled with Tailwind classes via Uniwind",
   "license": "MIT",
@@ -34,8 +34,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@quoin-ui/core": "workspace:^",
-    "@quoin-ui/tokens": "workspace:^"
+    "@animesh9893/quoin-core": "workspace:^",
+    "@animesh9893/quoin-tokens": "workspace:^"
   },
   "peerDependencies": {
     "react": ">=19",

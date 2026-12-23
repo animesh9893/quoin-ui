@@ -71,21 +71,21 @@ importers:
 
   apps/docs:
     dependencies:
+      '@animesh9893/quoin-core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@animesh9893/quoin-react':
+        specifier: workspace:*
+        version: link:../../packages/react
+      '@animesh9893/quoin-tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
       '@fontsource-variable/martian-mono':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/mona-sans':
         specifier: ^5.3.1
         version: 5.3.1
-      '@quoin-ui/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@quoin-ui/react':
-        specifier: workspace:*
-        version: link:../../packages/react
-      '@quoin-ui/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.0)
@@ -123,13 +123,13 @@ importers:
 
   apps/mobile:
     dependencies:
-      '@quoin-ui/core':
+      '@animesh9893/quoin-core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@quoin-ui/native':
+      '@animesh9893/quoin-native':
         specifier: workspace:*
         version: link:../../packages/native
-      '@quoin-ui/tokens':
+      '@animesh9893/quoin-tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       expo:
@@ -185,10 +185,10 @@ importers:
 
   packages/native:
     dependencies:
-      '@quoin-ui/core':
+      '@animesh9893/quoin-core':
         specifier: workspace:^
         version: link:../core
-      '@quoin-ui/tokens':
+      '@animesh9893/quoin-tokens':
         specifier: workspace:^
         version: link:../tokens
     devDependencies:
@@ -216,15 +216,15 @@ importers:
 
   packages/react:
     dependencies:
+      '@animesh9893/quoin-core':
+        specifier: workspace:^
+        version: link:../core
+      '@animesh9893/quoin-tokens':
+        specifier: workspace:^
+        version: link:../tokens
       '@base-ui/react':
         specifier: ^1.10.0
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@quoin-ui/core':
-        specifier: workspace:^
-        version: link:../core
-      '@quoin-ui/tokens':
-        specifier: workspace:^
-        version: link:../tokens
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.0)
@@ -265,15 +265,15 @@ importers:
 
   registry:
     dependencies:
+      '@animesh9893/quoin-core':
+        specifier: workspace:*
+        version: link:../packages/core
+      '@animesh9893/quoin-react':
+        specifier: workspace:*
+        version: link:../packages/react
       '@base-ui/react':
         specifier: ^1.10.0
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@quoin-ui/core':
-        specifier: workspace:*
-        version: link:../packages/core
-      '@quoin-ui/react':
-        specifier: workspace:*
-        version: link:../packages/react
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.0)

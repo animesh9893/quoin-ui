@@ -1,4 +1,4 @@
-import { cn, stepMarkerLabelRecipe, stepMarkerRecipe, type StepState } from "@quoin-ui/core";
+import { cn, stepMarkerLabelRecipe, stepMarkerRecipe, type StepState } from "@animesh9893/quoin-core";
 import { Check } from "lucide-react";
 import { focusRing } from "./styles";
 

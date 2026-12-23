@@ -1,4 +1,4 @@
-import { nativeThemeName } from "@quoin-ui/tokens";
+import { nativeThemeName } from "@animesh9893/quoin-tokens";
 import { Uniwind } from "uniwind";
 
 /**

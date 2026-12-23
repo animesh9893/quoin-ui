@@ -1,4 +1,4 @@
-import { cn, inputRecipe, textRecipe } from "@quoin-ui/core";
+import { cn, inputRecipe, textRecipe } from "@animesh9893/quoin-core";
 import { useState } from "react";
 import { Text, TextInput, View, type TextInputProps } from "react-native";
 

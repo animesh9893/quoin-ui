@@ -1,7 +1,7 @@
 "use client";
 
-import { useFlow } from "@quoin-ui/core/react";
-import { Button, EmptyState, Field, Input, RadioGroup, Textarea } from "@quoin-ui/react";
+import { useFlow } from "@animesh9893/quoin-core/react";
+import { Button, EmptyState, Field, Input, RadioGroup, Textarea } from "@animesh9893/quoin-react";
 import { PartyPopper } from "lucide-react";
 import { FlowFrame } from "./flow-frame";
 import { onboardingInitial, onboardingSteps, type OnboardingData } from "./onboarding-definition";

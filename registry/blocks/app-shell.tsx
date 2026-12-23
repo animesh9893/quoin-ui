@@ -1,7 +1,7 @@
 "use client";
 
-import { cn } from "@quoin-ui/core";
-import { Button, Dialog, DialogContent, DialogTrigger, SlidingIndicator } from "@quoin-ui/react";
+import { cn } from "@animesh9893/quoin-core";
+import { Button, Dialog, DialogContent, DialogTrigger, SlidingIndicator } from "@animesh9893/quoin-react";
 import { Menu } from "lucide-react";
 import { useState, type ReactNode } from "react";
 

@@ -1,5 +1,5 @@
-import { cn } from "@quoin-ui/core";
-import { SegmentedControl, Slider } from "@quoin-ui/react";
+import { cn } from "@animesh9893/quoin-core";
+import { SegmentedControl, Slider } from "@animesh9893/quoin-react";
 import { useState } from "react";
 
 const MIN = 180;

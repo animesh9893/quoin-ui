@@ -3,7 +3,7 @@
  *
  * Rules (enforced by test/recipes.test.ts):
  * - Only classes that work on both platforms: no hover, focus-visible, grid, or child selectors.
- *   Web-only states live in @quoin-ui/react.
+ *   Web-only states live in @animesh9893/quoin-react.
  * - Colours come from semantic tokens only, so no `dark:` and no `blue-500`.
  * - Text styles are separate recipes, because text does not inherit styles in React Native.
  */

@@ -1,4 +1,4 @@
-import type { FlowStep } from "@quoin-ui/core";
+import type { FlowStep } from "@animesh9893/quoin-core";
 
 /** Pure data and rules, no UI. Import the same file from your web and React Native apps. */
 export interface OnboardingData {

@@ -1,4 +1,4 @@
-import { badgeLabelRecipe, badgeRecipe, cn, type Tone } from "@quoin-ui/core";
+import { badgeLabelRecipe, badgeRecipe, cn, type Tone } from "@animesh9893/quoin-core";
 import type { ComponentProps } from "react";
 
 export function Badge({ tone, className, ...props }: ComponentProps<"span"> & { tone?: Tone }) {
