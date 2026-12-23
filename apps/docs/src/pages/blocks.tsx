@@ -2,7 +2,7 @@ import { Badge, Button, useToast } from "@animesh9893/quoin-react";
 import { FileText, Home, Users } from "lucide-react";
 import { useState } from "react";
 import { AppShell } from "registry/blocks/app-shell";
-import { DataTable, type Column } from "registry/blocks/data-table";
+import { DataTable, dataTableColumns } from "registry/blocks/data-table";
 import { Pricing } from "registry/blocks/pricing";
 import { SettingsForm } from "registry/blocks/settings-form";
 import { SignIn } from "registry/blocks/sign-in";
@@ -15,13 +15,18 @@ const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD
 const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const tone = { Paid: "success", Pending: "warning", Overdue: "destructive" } as const;
 
-const columns: ReadonlyArray<Column<Invoice>> = [
-  { id: "id", header: "Invoice", cell: (r) => <span className="font-medium">{r.id}</span>, sortValue: (r) => r.id },
-  { id: "customer", header: "Customer", cell: (r) => r.customer, sortValue: (r) => r.customer },
-  { id: "status", header: "Status", cell: (r) => <Badge tone={tone[r.status]}>{r.status}</Badge>, sortValue: (r) => r.status },
-  { id: "due", header: "Due", cell: (r) => date.format(new Date(r.due)), sortValue: (r) => r.due },
-  { id: "amount", header: "Amount", cell: (r) => money.format(r.amount), sortValue: (r) => r.amount, align: "end" },
-];
+const column = dataTableColumns<Invoice>();
+const columns = column.columns([
+  column.accessor("id", { header: "Invoice", cell: ({ getValue }) => <span className="font-medium">{getValue()}</span> }),
+  column.accessor("customer", { header: "Customer" }),
+  column.accessor("status", {
+    header: "Status",
+    meta: { filter: "set" },
+    cell: ({ row }) => <Badge tone={tone[row.original.status]}>{row.original.status}</Badge>,
+  }),
+  column.accessor("due", { header: "Due", meta: { filter: "date" }, cell: ({ getValue }) => date.format(new Date(getValue())) }),
+  column.accessor("amount", { header: "Amount", meta: { align: "end" }, cell: ({ getValue }) => money.format(getValue()) }),
+]);
 
 export function BlocksPage() {
   const toast = useToast();
@@ -33,15 +38,14 @@ export function BlocksPage() {
         Whole sections of a page, copied into your project so you can change anything. They run on the same components.
       </PageHeader>
 
-      <Showcase title="Data table" description="Search, sort, select and page through rows." item="data-table">
+      <Showcase title="Data table" description="Search, sort, filter, select and page through rows. See Tables for larger data." item="data-table">
         <DataTable
           label="Invoices"
-          rows={invoices}
+          data={invoices}
           columns={columns}
-          rowId={(r) => r.id}
-          searchText={(r) => `${r.id} ${r.customer} ${r.status}`}
+          getRowId={(r) => r.id}
           searchPlaceholder="Search invoices"
-          pageSize={6}
+          pageSize={10}
           toolbar={
             invoices.length < allInvoices.length && (
               <Button variant="outline" size="sm" onClick={() => setInvoices(allInvoices)}>

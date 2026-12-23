@@ -14,6 +14,8 @@ it("documents every export in the Claude skill", () => {
 
 it("documents every block and flow in the Claude skill", () => {
   const skill = read("skills/quoin-ui/references/blocks-and-flows.md");
-  const items = [...names("registry/blocks/"), ...names("registry/flows/")].filter((name) => name !== "onboarding-definition");
+  // Parts that arrive together with another item, so nobody installs them by name.
+  const parts = ["onboarding-definition", "data-table-columns", "data-table-header"];
+  const items = [...names("registry/blocks/"), ...names("registry/flows/")].filter((name) => !parts.includes(name));
   expect(items.filter((name) => !skill.includes(`| \`${name}\` |`))).toEqual([]);
 });

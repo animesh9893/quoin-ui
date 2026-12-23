@@ -13,7 +13,7 @@ The CLI may add a `@custom-variant dark` line and an `@theme inline` block to th
 | Item | Use it for | Main props |
 |---|---|---|
 | `app-shell` | Sidebar layout for a signed-in app | `brand`, `nav: { id, label, href, icon, badge? }[]`, `activeId`, `onNavigate`, `header`, `actions`, `sidebarFooter` |
-| `data-table` | Lists with search, sorting, paging, bulk actions | `label`, `rows`, `columns: { id, header, cell, sortValue?, align? }[]`, `rowId`, `searchText`, `selectionActions`, `loading`, `empty`, `toolbar` |
+| `data-table` | Any list with more than a few rows. See [Data table](#data-table) | `label`, `data`, `columns`, `getRowId`, `pageSize`, `selectionActions`, `server` |
 | `stat-grid` | Key figures | `stats: { label, value, change?: { text, direction }, detail? }[]` |
 | `command-palette` | Ctrl+K menu | `open`, `onOpenChange`, `groups: { label, items }[]` |
 | `sign-in` | Sign-in form | `onSubmit` (throw to show a message), `forgotPasswordHref`, `providers`, `footer` |
@@ -23,13 +23,84 @@ The CLI may add a `@custom-variant dark` line and an `@theme inline` block to th
 | `checkout` | Contact, delivery, payment | `lines`, `countries`, `deliveryOptions`, `currency`, `payment`, `onPlaceOrder` |
 | `flow-frame` | The frame for your own flows | `flow`, `title`, `description`, `submitLabel`, `complete`, children |
 
-`data-table` works on rows already in the browser. For large data sets, page on the server and use `Table` with `Pagination`.
-
 `checkout` never handles card numbers. Pass your payment provider's hosted fields (such as Stripe Elements) as `payment`.
 
 **Taking over one component:** `npx shadcn@latest add @quoin/button` copies its source. Import that copy instead of the package's. Do this only when `className` and variants can't do the job, because the copy stops getting updates.
 
 **Colours only**, for an existing shadcn/ui project: `@quoin/theme-quarry`, `-moss`, `-mono` or `-plum`.
+
+## Data table
+
+Built on **TanStack Table v9** and TanStack Virtual. Sorting (Shift-click for several), search, column filters, resizing, reordering, pinning, hiding, row height, Shift-click selection and CSV download are built in.
+
+v9 differs from the v8 examples found online: there is no `useReactTable` or `getCoreRowModel()`, and pinning uses `start` and `end` instead of `left` and `right`. Don't paste v8 code. The full API is documented in `node_modules/@tanstack/table-core/skills`.
+
+```tsx
+import { Badge, Button } from "@animesh9893/quoin-react";
+import { DataTable, dataTableColumns } from "@/components/data-table";
+
+interface Order {
+  id: string;
+  customer: string;
+  status: "Paid" | "Pending";
+  placed: string;
+  total: number;
+}
+
+const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+// Outside the component, so the table is not rebuilt on every render.
+const column = dataTableColumns<Order>();
+const columns = column.columns([
+  column.accessor("id", { header: "Order", size: 120 }),
+  column.accessor("customer", { header: "Customer" }),
+  column.accessor("status", {
+    header: "Status",
+    meta: { filter: "set" },
+    cell: ({ row }) => <Badge tone={row.original.status === "Paid" ? "success" : "warning"}>{row.original.status}</Badge>,
+  }),
+  column.accessor("placed", { header: "Placed", meta: { filter: "date" } }),
+  column.accessor("total", { header: "Total", meta: { align: "end" }, cell: ({ getValue }) => money.format(getValue()) }),
+]);
+
+export function Orders({ orders, onArchive }: { orders: Order[]; onArchive: (ids: string[]) => void }) {
+  return (
+    <DataTable
+      label="Orders"
+      data={orders}
+      columns={columns}
+      getRowId={(order) => order.id}
+      searchPlaceholder="Search orders"
+      initialState={{ sorting: [{ id: "placed", desc: true }], columnPinning: { start: ["id"], end: [] } }}
+      selectionActions={(rows, clear) => (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            onArchive(rows.map((order) => order.id));
+            clear();
+          }}
+        >
+          Archive
+        </Button>
+      )}
+    />
+  );
+}
+```
+
+- **Accessors return plain values** (strings, numbers, dates); format them in `cell`. Sorting, search, filters and CSV use the plain value.
+- **Paging:** leave out `pageSize` and all rows scroll, with only the visible ones drawn. That is fine for tens of thousands. Set `pageSize` for pages.
+- **`meta`:** `align: "end"` for numbers. `filter`: `text`, `number`, `date`, `set` (a checklist) or `false`; text, number and `Date` values are detected. `label` when `header` isn't plain text.
+- **Look:** `defaultDensity` (`compact`, `default`, `relaxed`), `columnLines` for a spreadsheet feel, `maxHeight`.
+- **Totals:** give columns a `footer`. Use `table.getPrePaginatedRowModel().rows` to total the filtered rows.
+- **`exportName`** adds the CSV button.
+- **Server data:** set `pageSize` and `server={{ rowCount, onQueryChange }}`. `onQueryChange` gets `{ search, sorting, filters, pageIndex, pageSize }` at the start and after each change, already debounced. Fetch, then pass the page as `data`. Ignore answers to older requests. `set` filters need `meta.options`. Selection only gives you rows on the loaded page.
+- Filter values are a string (text), `string[]` (set) or `{ from?, to? }` (number and date).
+
+Not included: editing cells, grouping rows, and moving between cells with arrow keys. TanStack has features for grouping and cell selection; add them in `data-table-columns.ts`.
+
+For a small static table, use the `Table` component instead.
 
 ## Your own multi-step flow
 

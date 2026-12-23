@@ -1,19 +1,21 @@
 import { cn } from "@animesh9893/quoin-core";
 import { Button, Kbd, SlidingIndicator, Tooltip, useTheme } from "@animesh9893/quoin-react";
 import { themes, toCssColor } from "@animesh9893/quoin-tokens";
-import { Blocks, Component, Home, Moon, Palette, Search, Sun, Workflow } from "lucide-react";
+import { Blocks, Component, Home, Moon, Palette, Search, Sun, Table2, Workflow } from "lucide-react";
 import { useEffect, useState, type ReactElement, type ReactNode } from "react";
 import { CommandPalette } from "registry/blocks/command-palette";
 import { BlocksPage } from "./pages/blocks";
 import { ComponentsPage } from "./pages/components";
 import { FlowsPage } from "./pages/flows";
 import { StartPage } from "./pages/start";
+import { TablesPage } from "./pages/tables";
 import { ThemesPage } from "./pages/themes";
 
 const pages: ReadonlyArray<{ id: string; label: string; icon: ReactNode; page: ReactElement }> = [
   { id: "start", label: "Overview", icon: <Home />, page: <StartPage /> },
   { id: "components", label: "Components", icon: <Component />, page: <ComponentsPage /> },
   { id: "blocks", label: "Blocks", icon: <Blocks />, page: <BlocksPage /> },
+  { id: "tables", label: "Tables", icon: <Table2 />, page: <TablesPage /> },
   { id: "flows", label: "Flows", icon: <Workflow />, page: <FlowsPage /> },
   { id: "themes", label: "Themes", icon: <Palette />, page: <ThemesPage /> },
 ];

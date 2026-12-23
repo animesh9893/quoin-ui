@@ -14,7 +14,7 @@ const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 
 const readJson = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
 const reactPkg = readJson("packages/react/package.json");
-const versions = { ...reactPkg.dependencies, "@animesh9893/quoin-core": `^${reactPkg.version}`, "@animesh9893/quoin-react": `^${reactPkg.version}` };
+const versions = { ...readJson("registry/package.json").dependencies, ...reactPkg.dependencies, "@animesh9893/quoin-core": `^${reactPkg.version}`, "@animesh9893/quoin-react": `^${reactPkg.version}` };
 
 const title = (name) => name.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
 

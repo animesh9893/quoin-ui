@@ -284,7 +284,7 @@ export function ProjectPage() {
 | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` | div props. A bare `Card` has no padding: use the parts, or add `p-5 gap-4` |
 | `Text` | `variant`: `display`, `title`, `heading`, `body` (default), `small`, `label`. `muted`. `as` picks the element: `<Text as="h1" variant="display">` |
 | `Avatar` | `name` (gives initials), `src`, `size`: `sm`, `md`, `lg` |
-| `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell` | Plain tables. For search, sorting and paging use the `data-table` block |
+| `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell` | Plain tables. For search, sorting, filters or many rows use the `data-table` block |
 | `Separator` | `orientation` |
 | `Kbd` | A keyboard key |
 
