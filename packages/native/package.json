@@ -1,8 +1,15 @@
 {
   "name": "@quoin-ui/native",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Quoin UI components for React Native, styled with Tailwind classes via Uniwind",
   "license": "MIT",
+  "homepage": "https://animesh9893.github.io/quoin-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/animesh9893/quoin-ui.git",
+    "directory": "packages/native"
+  },
+  "bugs": "https://github.com/animesh9893/quoin-ui/issues",
   "type": "module",
   "sideEffects": [
     "*.css"

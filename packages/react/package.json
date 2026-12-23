@@ -1,8 +1,15 @@
 {
   "name": "@quoin-ui/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Quoin UI web components for React and Tailwind CSS v4",
   "license": "MIT",
+  "homepage": "https://animesh9893.github.io/quoin-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/animesh9893/quoin-ui.git",
+    "directory": "packages/react"
+  },
+  "bugs": "https://github.com/animesh9893/quoin-ui/issues",
   "type": "module",
   "sideEffects": [
     "*.css"

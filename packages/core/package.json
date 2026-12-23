@@ -1,8 +1,15 @@
 {
   "name": "@quoin-ui/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Quoin UI platform-agnostic core: style recipes and the flow engine",
   "license": "MIT",
+  "homepage": "https://animesh9893.github.io/quoin-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/animesh9893/quoin-ui.git",
+    "directory": "packages/core"
+  },
+  "bugs": "https://github.com/animesh9893/quoin-ui/issues",
   "type": "module",
   "sideEffects": [
     "*.css"
