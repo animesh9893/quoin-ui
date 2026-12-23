@@ -100,34 +100,36 @@ export function DataTable<Row>({
 
   return (
     <div className="flex flex-col overflow-hidden rounded-xl bg-card shadow-card">
-      <div className="flex min-h-16 flex-wrap items-center gap-2 p-3">
-        {selectionActions && selectedRows.length > 0 ? (
-          <>
-            <span className="px-1 text-sm font-medium tabular-nums">{selectedRows.length} selected</span>
-            {selectionActions(selectedRows, () => setSelected(new Set()))}
-            <Button variant="ghost" size="sm" onClick={() => setSelected(new Set())}>
-              Clear
-            </Button>
-          </>
-        ) : (
-          <>
-            {searchText && (
-              <Input
-                type="search"
-                aria-label={searchPlaceholder}
-                placeholder={searchPlaceholder}
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setPage(1);
-                }}
-                className="max-w-64"
-              />
-            )}
-            <div className="ml-auto flex items-center gap-2">{toolbar}</div>
-          </>
-        )}
-      </div>
+      {(searchText || toolbar || selectionActions) && (
+        <div className="flex min-h-16 flex-wrap items-center gap-2 p-3">
+          {selectionActions && selectedRows.length > 0 ? (
+            <>
+              <span className="px-1 text-sm font-medium tabular-nums">{selectedRows.length} selected</span>
+              {selectionActions(selectedRows, () => setSelected(new Set()))}
+              <Button variant="ghost" size="sm" onClick={() => setSelected(new Set())}>
+                Clear
+              </Button>
+            </>
+          ) : (
+            <>
+              {searchText && (
+                <Input
+                  type="search"
+                  aria-label={searchPlaceholder}
+                  placeholder={searchPlaceholder}
+                  value={query}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setPage(1);
+                  }}
+                  className="max-w-64"
+                />
+              )}
+              <div className="ml-auto flex items-center gap-2">{toolbar}</div>
+            </>
+          )}
+        </div>
+      )}
 
       <Table aria-label={label} aria-busy={loading}>
         <TableHeader>

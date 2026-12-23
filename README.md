@@ -55,6 +55,17 @@ npx shadcn@latest add @quoin/data-table @quoin/onboarding
 
 Every component is available the same way (`@quoin/button`) if a site needs to take one over.
 
+### Let Claude build with it
+
+`skills/quoin-ui` teaches Claude Code the setup, components, blocks and design rules. Install it for
+all your projects, then ask for what you want ("add a pricing page"):
+
+```bash
+npx skills add animesh9893/quoin-ui -g
+```
+
+When a component's API changes, update the skill in the same commit. A test checks that no export is missing.
+
 ## Add a theme for a new site
 
 ```ts
@@ -92,13 +103,12 @@ Styled with [Uniwind](https://docs.uniwind.dev) (Tailwind v4 for React Native). 
 
 ## Publish
 
-1. Put the project in git with a `main` branch (changesets needs it), create the npm organisation for
-   the package scope, and run `npm login`.
-2. `pnpm version-packages` applies pending changesets. The first one is ready and sets 0.1.0.
-3. `pnpm release` runs every check, then publishes.
-4. Push to `main`. The showcase and registry redeploy with the new version.
+1. `pnpm changeset` describes the change; `pnpm version-packages` raises the version. Commit both.
+2. `pnpm release` runs every check, then publishes to npm. It needs `npm login` and access to the
+   `animesh9893` organisation.
+3. `git push --follow-tags`. The showcase and registry redeploy with the new version.
 
-For later changes, run `pnpm changeset` and describe what changed. All four packages share a version.
+All four packages share a version.
 
 ## More
 
