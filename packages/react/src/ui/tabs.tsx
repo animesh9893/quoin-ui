@@ -10,11 +10,11 @@ type WithClass<T> = Omit<T, "className"> & { className?: string };
 export function TabsList({ className, children, ...props }: WithClass<ComponentProps<typeof BaseTabs.List>>) {
   return (
     <BaseTabs.List
-      className={cn("relative flex gap-1 overflow-x-auto border-b border-border", className)}
+      className={cn("relative flex gap-1 overflow-x-auto overflow-y-hidden border-b border-border", className)}
       {...props}
     >
       {children}
-      <BaseTabs.Indicator className="absolute bottom-0 left-0 h-0.5 w-(--active-tab-width) translate-x-(--active-tab-left) bg-primary transition-[translate,width] duration-200 ease-settle" />
+      <BaseTabs.Indicator className="absolute bottom-0 left-0 h-0.5 w-(--active-tab-width) translate-x-(--active-tab-left) rounded-full bg-signal transition-[translate,width] duration-450 ease-spring" />
     </BaseTabs.List>
   );
 }

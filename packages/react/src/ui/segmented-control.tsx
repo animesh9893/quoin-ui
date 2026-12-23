@@ -4,6 +4,7 @@ import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { cn } from "@quoin-ui/core";
 import type { ReactNode } from "react";
+import { SlidingIndicator } from "./sliding-indicator";
 import { focusRing } from "./styles";
 
 export interface SegmentedControlProps<Value extends string> {
@@ -11,6 +12,8 @@ export interface SegmentedControlProps<Value extends string> {
   options: ReadonlyArray<{ value: Value; label: ReactNode; ariaLabel?: string }>;
   value: Value;
   onValueChange: (value: Value) => void;
+  /** Stretch to the container, with equal segments. */
+  fullWidth?: boolean;
   className?: string;
 }
 
@@ -20,6 +23,7 @@ export function SegmentedControl<Value extends string>({
   options,
   value,
   onValueChange,
+  fullWidth,
   className,
 }: SegmentedControlProps<Value>) {
   return (
@@ -30,15 +34,24 @@ export function SegmentedControl<Value extends string>({
         const [picked] = next;
         if (picked) onValueChange(picked as Value);
       }}
-      className={cn("inline-flex w-fit gap-0.5 rounded-lg bg-secondary p-0.5", className)}
+      className={cn(
+        "relative inline-flex w-fit rounded-lg bg-foreground/7 p-0.5 shadow-well",
+        fullWidth && "flex w-full *:flex-1",
+        className,
+      )}
     >
+      <SlidingIndicator
+        target="[data-pressed]"
+        value={value}
+        className="flex-none! rounded-[calc(var(--radius-lg)-2px)] bg-card shadow-key dark:bg-secondary"
+      />
       {options.map((option) => (
         <Toggle
           key={option.value}
           value={option.value}
           aria-label={option.ariaLabel}
           className={cn(
-            "flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-pressed:bg-card data-pressed:text-foreground data-pressed:shadow-raised [&_svg]:size-4",
+            "z-1 flex h-7 cursor-pointer items-center justify-center gap-1.5 rounded-[calc(var(--radius-lg)-2px)] px-3 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground data-pressed:text-foreground [&_svg]:size-4",
             focusRing,
           )}
         >

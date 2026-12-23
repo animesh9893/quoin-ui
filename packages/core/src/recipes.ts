@@ -110,27 +110,27 @@ export const textRecipe = cva("text-foreground", {
 
 export const cardRecipe = cva("flex flex-col rounded-xl border border-border bg-card");
 
-export const avatarRecipe = cva("items-center justify-center overflow-hidden rounded-full bg-primary-soft", {
+export const avatarRecipe = cva("items-center justify-center overflow-hidden rounded-full bg-secondary", {
   variants: { size: { sm: "h-8 w-8", md: "h-10 w-10", lg: "h-14 w-14" } },
   defaultVariants: { size: "md" },
 });
 
-export const avatarLabelRecipe = cva("font-medium text-primary-soft-foreground", {
+export const avatarLabelRecipe = cva("font-medium text-secondary-foreground", {
   variants: { size: { sm: "text-xs", md: "text-sm", lg: "text-lg" } },
   defaultVariants: { size: "md" },
 });
 
-export const progressTrackRecipe = cva("h-2 w-full overflow-hidden rounded-full bg-secondary");
-export const progressFillRecipe = cva("h-full rounded-full bg-primary");
+export const progressTrackRecipe = cva("h-1.5 w-full overflow-hidden rounded-full bg-secondary");
+export const progressFillRecipe = cva("h-full rounded-full bg-signal");
 
 export type StepState = "complete" | "current" | "upcoming";
 
 export const stepMarkerRecipe = cva("h-7 w-7 items-center justify-center rounded-full border", {
   variants: {
     state: {
-      complete: "border-primary bg-primary",
-      current: "border-primary bg-card",
-      upcoming: "border-input bg-card",
+      complete: "border-signal bg-signal",
+      current: "border-signal bg-card",
+      upcoming: "border-input bg-transparent",
     },
   },
 });
@@ -138,7 +138,7 @@ export const stepMarkerRecipe = cva("h-7 w-7 items-center justify-center rounded
 export const stepMarkerLabelRecipe = cva("text-xs font-semibold", {
   variants: {
     state: {
-      complete: "text-primary-foreground",
+      complete: "text-signal-foreground",
       current: "text-foreground",
       upcoming: "text-muted-foreground",
     },

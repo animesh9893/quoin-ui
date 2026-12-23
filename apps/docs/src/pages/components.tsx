@@ -45,10 +45,10 @@ import {
   Tooltip,
   useToast,
 } from "@quoin-ui/react";
-import { Archive, Copy, Inbox, Info, MoreHorizontal, Pencil, Plus, Trash2, TriangleAlert } from "lucide-react";
+import { Archive, Copy, Inbox, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { countries } from "../data";
-import { Example, PageHeader } from "../parts";
+import { PageHeader, Specimen } from "../parts";
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 const row = "flex flex-wrap items-center gap-3";
@@ -98,7 +98,7 @@ function FormControls() {
   const [country, setCountry] = useState<string | null>("pt");
   const [volume, setVolume] = useState(40);
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className="grid gap-6 sm:grid-cols-2">
       <Field label="Email" description="We only use this for receipts.">
         <Input type="email" placeholder="name@company.com" />
       </Field>
@@ -118,7 +118,7 @@ function FormControls() {
       <Field label="Country">
         <Combobox options={countries} value={country} onValueChange={setCountry} />
       </Field>
-      <Field label="Notes" className="md:col-span-2">
+      <Field label="Notes" className="sm:col-span-2">
         <Textarea rows={3} />
       </Field>
       <div className="flex flex-col gap-4">
@@ -266,80 +266,113 @@ function Navigation() {
   );
 }
 
+function Status() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Alert title="Scheduled maintenance">Exports pause on Sunday from 02:00 to 03:00 UTC.</Alert>
+      <Alert tone="warning" title="Your trial ends in 3 days" actions={<Button size="sm">Choose a plan</Button>}>
+        Projects become read-only after that.
+      </Alert>
+      <Alert tone="destructive" title="Payment failed">
+        Your bank declined the charge. Try another card.
+      </Alert>
+    </div>
+  );
+}
+
+function UploadProgress() {
+  const [value, setValue] = useState(64);
+  return (
+    <div className="flex flex-col gap-4">
+      <Progress label="Uploading 12 files" value={value} showLabel />
+      <div className={row}>
+        <Button size="sm" variant="outline" onClick={() => setValue(value >= 100 ? 8 : Math.min(100, value + 18))}>
+          {value >= 100 ? "Start again" : "Upload more"}
+        </Button>
+        <Spinner label="Loading" className="text-signal" />
+      </div>
+    </div>
+  );
+}
+
 export function ComponentsPage() {
   return (
     <>
       <PageHeader title="Components">
-        Keyboard and screen reader behaviour comes from Base UI. Styling is Tailwind classes you can override with
-        className.
+        Press them. Keyboard and screen reader behaviour comes from Base UI, and any Tailwind class you pass wins over the
+        built-in ones.
       </PageHeader>
-      <Example title="Buttons" install="button">
-        <Buttons />
-      </Example>
-      <Example title="Form controls" description="Field connects the label, help text and error to any control inside it." install="field">
-        <FormControls />
-      </Example>
-      <Example title="Overlays and feedback" install="dialog">
-        <Overlays />
-      </Example>
-      <Example title="Navigation" install="tabs">
-        <Navigation />
-      </Example>
-      <Example title="Status" install="alert">
-        <div className="flex flex-col gap-4">
-          <Alert icon={<Info />} title="Scheduled maintenance">
-            Exports pause on Sunday from 02:00 to 03:00 UTC.
-          </Alert>
-          <Alert tone="warning" icon={<TriangleAlert />} title="Your trial ends in 3 days" actions={<Button size="sm">Choose a plan</Button>}>
-            Projects become read-only after that.
-          </Alert>
-          <Alert tone="destructive" title="Payment failed">
-            Your bank declined the charge. Try another card.
-          </Alert>
-          <div className={row}>
-            <Badge>Draft</Badge>
-            <Badge tone="primary">New</Badge>
-            <Badge tone="success">Paid</Badge>
-            <Badge tone="warning">Pending</Badge>
-            <Badge tone="destructive">Overdue</Badge>
-            <Spinner label="Loading" />
-            <Kbd>Esc</Kbd>
-            <Avatar name="Ada Lovelace" />
-            <Avatar name="Grace Hopper" size="sm" />
-          </div>
-          <Progress label="Uploading 12 files" value={64} showLabel />
+      <div className="grid gap-4 lg:grid-cols-6">
+        <Specimen title="Buttons" item="button" className="lg:col-span-4">
+          <Buttons />
+        </Specimen>
+        <Specimen title="Overlays and toasts" item="dialog" className="lg:col-span-2">
+          <Overlays />
+        </Specimen>
+        <Specimen title="Form controls" item="field" className="lg:col-span-4">
+          <FormControls />
+        </Specimen>
+        <div className="flex flex-col gap-4 lg:col-span-2">
+          <Specimen title="Badges, avatars, keys" item="badge">
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-wrap gap-2">
+                <Badge>Draft</Badge>
+                <Badge tone="primary">New</Badge>
+                <Badge tone="success">Paid</Badge>
+                <Badge tone="warning">Pending</Badge>
+                <Badge tone="destructive">Overdue</Badge>
+              </div>
+              <div className={row}>
+                <Avatar name="Ada Lovelace" size="lg" />
+                <Avatar name="Grace Hopper" />
+                <Avatar name="Alan Kay" size="sm" />
+                <span className="ml-auto flex gap-1">
+                  <Kbd>Ctrl</Kbd>
+                  <Kbd>K</Kbd>
+                </span>
+              </div>
+            </div>
+          </Specimen>
+          <Specimen title="Progress" item="progress">
+            <UploadProgress />
+          </Specimen>
+          <Specimen title="Empty state" item="empty-state" className="flex-1">
+            <EmptyState
+              className="px-0 py-4"
+              icon={<Inbox />}
+              title="No messages"
+              description="Messages from customers show up here."
+              action={<Button size="sm">Share your inbox link</Button>}
+            />
+          </Specimen>
         </div>
-      </Example>
-      <Example title="Content" install="accordion">
-        <div className="grid items-start gap-8 md:grid-cols-2">
+        <Specimen title="Navigation" item="tabs" className="lg:col-span-3">
+          <Navigation />
+        </Specimen>
+        <Specimen title="Alerts" item="alert" className="lg:col-span-3">
+          <Status />
+        </Specimen>
+        <Specimen title="Accordion" item="accordion" className="lg:col-span-3">
           <Accordion
             defaultOpen={["a"]}
             items={[
               { id: "a", title: "When will I be charged?", content: "On the first day of each billing period." },
               { id: "b", title: "Can I cancel?", content: "Yes, at any time. You keep access until the period ends." },
+              { id: "c", title: "Do you offer refunds?", content: "Within 14 days, no questions asked." },
             ]}
           />
-          <EmptyState
-            icon={<Inbox />}
-            title="No messages"
-            description="Messages from customers show up here."
-            action={<Button size="sm">Share your inbox link</Button>}
-          />
-          <div className="flex flex-col gap-2">
-            <Skeleton className="w-1/2" />
-            <Skeleton />
-            <Skeleton className="w-5/6" />
+        </Specimen>
+        <Specimen title="Loading" item="skeleton" className="lg:col-span-3">
+          <div className="flex items-start gap-4">
+            <Skeleton className="size-12 rounded-xl" />
+            <div className="flex flex-1 flex-col gap-2.5">
+              <Skeleton className="w-1/2" />
+              <Skeleton />
+              <Skeleton className="w-4/5" />
+            </div>
           </div>
-          <div className="flex flex-col gap-1">
-            <Text variant="title">Title</Text>
-            <Text variant="heading">Heading</Text>
-            <Text>Body text</Text>
-            <Text variant="small" muted>
-              Small, muted text
-            </Text>
-          </div>
-        </div>
-      </Example>
+        </Specimen>
+      </div>
     </>
   );
 }

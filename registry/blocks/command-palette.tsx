@@ -41,8 +41,8 @@ export function CommandPalette({ open, onOpenChange, groups, placeholder = "Type
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/45 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-        <Dialog.Popup className="fixed left-1/2 top-[12vh] z-50 w-[min(36rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-overlay outline-none transition duration-150 ease-settle data-ending-style:opacity-0 data-starting-style:-translate-y-1 data-starting-style:opacity-0">
+        <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/30 backdrop-blur-[3px] transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
+        <Dialog.Popup className="fixed left-1/2 top-[12vh] z-50 w-[min(36rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-2xl bg-popover text-popover-foreground shadow-float outline-none transition-[scale,opacity] duration-400 ease-spring data-ending-style:scale-97 data-ending-style:opacity-0 data-ending-style:duration-120 data-starting-style:scale-92 data-starting-style:opacity-0">
           <Dialog.Title className="sr-only">Command palette</Dialog.Title>
           <Autocomplete.Root
             inline
@@ -78,7 +78,7 @@ export function CommandPalette({ open, onOpenChange, groups, placeholder = "Type
                           onOpenChange(false);
                           command.run();
                         }}
-                        className="flex h-10 cursor-default select-none items-center gap-3 rounded-md px-2 text-sm outline-none data-highlighted:bg-accent [&_svg]:size-4 [&_svg]:text-muted-foreground"
+                        className="flex h-10 cursor-default select-none items-center gap-3 rounded-lg px-2 text-sm outline-none data-highlighted:bg-accent [&_svg]:size-4 [&_svg]:text-muted-foreground data-highlighted:[&_svg]:text-signal"
                       >
                         {command.icon}
                         <span className="flex-1">{command.label}</span>

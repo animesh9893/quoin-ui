@@ -23,6 +23,7 @@ export * from "./ui/select";
 export * from "./ui/separator";
 export * from "./ui/skeleton";
 export * from "./ui/slider";
+export * from "./ui/sliding-indicator";
 export * from "./ui/spinner";
 export * from "./ui/stepper";
 export * from "./ui/switch";

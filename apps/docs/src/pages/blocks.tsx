@@ -8,7 +8,7 @@ import { SettingsForm } from "registry/blocks/settings-form";
 import { SignIn } from "registry/blocks/sign-in";
 import { StatGrid } from "registry/blocks/stat-grid";
 import { invoices as allInvoices, type Invoice } from "../data";
-import { Example, PageHeader } from "../parts";
+import { PageHeader, Showcase } from "../parts";
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -33,7 +33,7 @@ export function BlocksPage() {
         Whole sections of a page, copied into your project so you can change anything. They run on the same components.
       </PageHeader>
 
-      <Example title="Data table" description="Search, sort, select and page through rows." install="data-table" flush>
+      <Showcase title="Data table" description="Search, sort, select and page through rows." item="data-table">
         <DataTable
           label="Invoices"
           rows={invoices}
@@ -68,9 +68,9 @@ export function BlocksPage() {
             </Button>
           )}
         />
-      </Example>
+      </Showcase>
 
-      <Example title="Stats" install="stat-grid">
+      <Showcase title="Stats" item="stat-grid">
         <StatGrid
           stats={[
             { label: "Revenue", value: "$48,210", change: { text: "+12%", direction: "better" }, detail: "Compared with November" },
@@ -78,10 +78,10 @@ export function BlocksPage() {
             { label: "Active customers", value: "1,204", change: { text: "No change", direction: "same" } },
           ]}
         />
-      </Example>
+      </Showcase>
 
-      <Example title="App shell" description="This site uses it too. The sidebar becomes a sheet on small screens." install="app-shell" flush>
-        <div className="flex h-80 flex-col overflow-hidden rounded-xl border border-border *:flex-1">
+      <Showcase title="App shell" description="The sidebar becomes a sheet on small screens." item="app-shell">
+        <div className="flex h-80 flex-col overflow-hidden rounded-2xl shadow-card *:flex-1">
           <AppShell
             brand={<span className="font-semibold">Harbour</span>}
             activeId={section}
@@ -97,9 +97,10 @@ export function BlocksPage() {
             <p className="text-sm text-muted-foreground">Your page goes here.</p>
           </AppShell>
         </div>
-      </Example>
+      </Showcase>
 
-      <Example title="Sign in" description="Any password works here except “wrong”." install="sign-in">
+      <Showcase title="Sign in" description="Any password works here except “wrong”." item="sign-in">
+        <div className="rounded-2xl bg-card px-5 py-12 shadow-card">
         <SignIn
           forgotPasswordHref="#blocks"
           onSubmit={async ({ password }) => {
@@ -109,11 +110,12 @@ export function BlocksPage() {
           }}
           providers={<Button variant="outline">Continue with single sign-on</Button>}
         />
-      </Example>
+        </div>
+      </Showcase>
 
-      <Example title="Pricing" install="pricing">
+      <Showcase title="Pricing" item="pricing">
         <Pricing
-          title="Plans that grow with you"
+          title="Three plans, cancel any time"
           onSelect={(plan, interval) => toast.show({ title: `${plan.name}, billed ${interval}` })}
           plans={[
             { id: "solo", name: "Solo", description: "For one person", price: { monthly: 12, yearly: 9 }, features: ["Unlimited projects", "7-day history"] },
@@ -121,9 +123,9 @@ export function BlocksPage() {
             { id: "company", name: "Company", description: "For larger teams", price: { monthly: 90, yearly: 75 }, features: ["Everything in Team", "Single sign-on", "Audit log"] },
           ]}
         />
-      </Example>
+      </Showcase>
 
-      <Example title="Settings form" description="Save stays off until something changes." install="settings-form">
+      <Showcase title="Settings form" description="Save stays off until something changes." item="settings-form">
         <SettingsForm
           initial={{ name: "Ada Lovelace", bio: "", timezone: "utc", weeklyDigest: true }}
           timezones={[
@@ -133,7 +135,7 @@ export function BlocksPage() {
           ]}
           onSave={() => wait(900)}
         />
-      </Example>
+      </Showcase>
     </>
   );
 }

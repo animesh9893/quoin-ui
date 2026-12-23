@@ -48,13 +48,26 @@ Tests enforce the first three.
 
 1. Recipes in `core` use only classes that work on both platforms. Hover, focus rings and grids belong in `react`.
 2. Components use semantic colours (`bg-primary`), never palette steps (`blue-600`) or `dark:`.
-3. Every theme passes WCAG AA: text at 4.5:1, control outlines and fills at 3:1.
+3. Every theme passes WCAG AA: text at 4.5:1, button fills, the signal colour and checkbox outlines at 3:1.
+   Text field outlines are deliberately softer than 3:1; fields always have a visible label as well.
 4. Behaviour comes from Base UI. Don't hand-write focus traps or keyboard navigation.
 5. A component that needs an accessible name takes it as a required prop.
 6. Export flat names (`DialogContent`, not `Dialog.Content`), because dotted access breaks in server components.
 
 Theme variables use shadcn's names, plus `success`, `warning` and `*-soft` tones.
 Density changes Tailwind's `--spacing`, so components need no density code.
+
+## The look
+
+The model is a well-made instrument, lit from above.
+
+- **Raised** things you press (`shadow-key`, `shadow-solid`) have a bright top edge and a shadow below. Held down, they switch to `shadow-pressed`.
+- **Recessed** things you fill (`shadow-well`) have the shadow inside their top edge.
+- **`primary`** colours buttons. **`signal`** marks state: on, selected, in progress, focused. Don't use signal for decoration, or it stops meaning anything.
+- **Motion** uses two sampled springs. `ease-spring` overshoots slightly and is for things that move or grow; `ease-settle` is for size, colour and large surfaces. Leaving is always faster than arriving, and reduced-motion settings are respected.
+- Avoid boxes inside boxes. Use space first, then a surface, and a border last.
+
+Shadows and springs live in `tokens/src/material.ts`. They are web only; native keeps flat surfaces with borders.
 
 ## Adding a component
 

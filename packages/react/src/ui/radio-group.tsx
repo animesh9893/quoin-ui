@@ -55,7 +55,7 @@ export function RadioGroup<Value extends string>({
           className={cn(
             "flex cursor-pointer items-start gap-3 has-data-disabled:cursor-default has-data-disabled:opacity-50",
             appearance === "card" &&
-              "rounded-lg border border-border bg-card p-4 transition-colors hover:border-input has-data-checked:border-primary has-data-checked:bg-primary-soft/50",
+              "rounded-lg bg-card p-4 shadow-key outline-2 -outline-offset-1 outline-transparent transition-[background-color,outline-color] duration-200 hover:bg-accent/60 has-data-checked:bg-card has-data-checked:outline-signal",
           )}
         >
           <Radio.Root
@@ -63,12 +63,15 @@ export function RadioGroup<Value extends string>({
             disabled={option.disabled}
             aria-labelledby={`${id}-${option.value}`}
             className={cn(
-              "flex size-5 shrink-0 items-center justify-center rounded-full border border-input bg-card data-checked:border-primary data-checked:bg-primary",
+              "flex size-5 shrink-0 items-center justify-center rounded-full border border-control bg-card shadow-well transition-colors duration-200 data-checked:border-signal data-checked:bg-signal",
               focusRing,
               disabledStyle,
             )}
           >
-            <Radio.Indicator className="size-2 rounded-full bg-primary-foreground" />
+            <Radio.Indicator
+              keepMounted
+              className="size-2 rounded-full bg-signal-foreground transition-[scale] duration-400 ease-spring data-unchecked:scale-0"
+            />
           </Radio.Root>
           <span className="flex flex-col gap-0.5">
             <span id={`${id}-${option.value}`} className="text-sm font-medium">

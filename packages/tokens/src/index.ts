@@ -9,4 +9,5 @@ export {
   type Theme,
   type ThemeOptions,
 } from "./theme";
+export { easings, shadows, springEasing } from "./material";
 export { defaultTheme, mono, moss, plum, quarry, themes } from "./themes";

@@ -6,7 +6,7 @@ import { useState, type ReactElement, type ReactNode } from "react";
 import { Button } from "./button";
 import { Field } from "./field";
 import { Input } from "./input";
-import { backdropStyle } from "./styles";
+import { backdropStyle, modalStyle } from "./styles";
 
 export interface ConfirmDialogProps {
   /** The element that opens the dialog, usually a `<Button>`. */
@@ -66,8 +66,9 @@ export function ConfirmDialog({
         <AlertDialog.Backdrop className={backdropStyle} />
         <AlertDialog.Popup
           className={cn(
-            "fixed left-1/2 top-1/2 z-50 w-[min(27rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-border bg-popover p-5 text-popover-foreground shadow-overlay outline-none",
-            "transition duration-200 ease-settle data-ending-style:scale-97 data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0",
+            "fixed left-1/2 top-1/2 z-50 w-[min(27rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-2xl p-5",
+            modalStyle,
+            "data-ending-style:scale-97 data-ending-style:opacity-0 data-starting-style:scale-92 data-starting-style:opacity-0",
           )}
         >
           <form

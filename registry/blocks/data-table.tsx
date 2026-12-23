@@ -99,8 +99,8 @@ export function DataTable<Row>({
   const width = columns.length + (selectionActions ? 1 : 0);
 
   return (
-    <div className="flex flex-col rounded-xl border border-border bg-card">
-      <div className="flex min-h-16 flex-wrap items-center gap-2 border-b border-border p-3">
+    <div className="flex flex-col overflow-hidden rounded-xl bg-card shadow-card">
+      <div className="flex min-h-16 flex-wrap items-center gap-2 p-3">
         {selectionActions && selectedRows.length > 0 ? (
           <>
             <span className="px-1 text-sm font-medium tabular-nums">{selectedRows.length} selected</span>

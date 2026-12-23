@@ -1,8 +1,9 @@
 "use client";
 
+import { cn } from "@quoin-ui/core";
 import type { UseFlow } from "@quoin-ui/core/react";
 import { Alert, Button, Stepper, Text } from "@quoin-ui/react";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export interface FlowFrameProps<Data> {
   flow: UseFlow<Data>;
@@ -18,6 +19,17 @@ export interface FlowFrameProps<Data> {
 export function FlowFrame<Data>({ flow, title, description, submitLabel, complete, children }: FlowFrameProps<Data>) {
   const heading = useRef<HTMLHeadingElement>(null);
   const previousStep = useRef(flow.stepId);
+
+  // Slide in from the side the user is heading towards.
+  const [shown, setShown] = useState({ index: flow.index, stepId: flow.stepId, motion: "" });
+  if (shown.stepId !== flow.stepId) {
+    const forward = flow.index > shown.index;
+    setShown({
+      index: flow.index,
+      stepId: flow.stepId,
+      motion: forward ? "animate-step-forward" : "animate-step-back",
+    });
+  }
 
   // Move focus with the step, so keyboard and screen reader users land on the new content.
   useEffect(() => {
@@ -39,14 +51,16 @@ export function FlowFrame<Data>({ flow, title, description, submitLabel, complet
       }}
     >
       <Stepper steps={flow.steps} current={flow.index} onStepSelect={flow.goTo} />
-      <div>
-        <Text as="h2" variant="title" ref={heading} tabIndex={-1} className="outline-none">
-          {title}
-        </Text>
-        {description && <Text muted>{description}</Text>}
+      <div key={flow.stepId} className={cn("flex flex-col gap-6", shown.motion)}>
+        <div>
+          <Text as="h2" variant="title" ref={heading} tabIndex={-1} className="outline-none">
+            {title}
+          </Text>
+          {description && <Text muted>{description}</Text>}
+        </div>
+        <div className="flex flex-col gap-4">{children}</div>
       </div>
       {flow.submitError && <Alert tone="destructive">{flow.submitError}</Alert>}
-      <div className="flex flex-col gap-4">{children}</div>
       <div className="flex justify-between gap-2">
         {flow.isFirst ? (
           <span />

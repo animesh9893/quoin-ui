@@ -1,17 +1,21 @@
 @import "tailwindcss";
 @import "@quoin-ui/react/styles.css";
-@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/mona-sans/wdth.css";
+@import "@fontsource-variable/martian-mono";
 @source "../../../registry/blocks";
 @source "../../../registry/flows";
 
+@theme inline {
+  --font-mono: "Martian Mono Variable", ui-monospace, monospace;
+}
+
 :root,
 [data-theme] {
-  --font-body: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-body);
 }
 
-html,
-body,
-#root {
-  height: 100%;
+/* Headings use the wider cut of the same typeface. */
+.font-display {
+  font-stretch: 112%;
 }

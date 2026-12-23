@@ -1,4 +1,5 @@
 import { toCssColor, toHex } from "./color";
+import { easings, shadows } from "./material";
 import { colorNames, type Palette, type Theme } from "./theme";
 
 const radiusScale = { sm: 0.6, md: 0.8, lg: 1, xl: 1.4, "2xl": 1.8 } as const;
@@ -45,12 +46,21 @@ export function buildWebCss(themes: readonly Theme[]): string {
     .join("\n  ")}
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
+  ${Object.entries(shadows)
+    .map(([k, v]) => `--shadow-${k}: ${v.join(", ")};`)
+    .join("\n  ")}
 }
 
 @theme {
-  --shadow-raised: 0 1px 2px oklch(0.2 0.02 255 / 0.08);
-  --shadow-overlay: 0 4px 10px oklch(0.2 0.02 255 / 0.08), 0 16px 40px oklch(0.2 0.02 255 / 0.14);
-  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: ${easings.spring};
+  --ease-settle: ${easings.settle};
+  --animate-step-forward: step-forward 450ms var(--ease-settle) both;
+  --animate-step-back: step-back 450ms var(--ease-settle) both;
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+
+  @keyframes step-forward { from { opacity: 0; translate: 1.5rem 0; } }
+  @keyframes step-back { from { opacity: 0; translate: -1.5rem 0; } }
+  @keyframes shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
 }
 
 ${[themeToCss(first, true), ...rest.map((t) => themeToCss(t))].join("\n\n")}
@@ -61,11 +71,19 @@ ${[themeToCss(first, true), ...rest.map((t) => themeToCss(t))].join("\n\n")}
 
 @layer base {
   *, ::before, ::after { border-color: var(--border); }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--foreground) 22%, transparent) transparent;
+  }
   body {
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
   }
+  ::selection { background-color: color-mix(in oklab, var(--signal) 28%, transparent); }
+  /* Theme and dark mode changes cross-fade. */
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; }
   @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after {
       animation-duration: 1ms !important;

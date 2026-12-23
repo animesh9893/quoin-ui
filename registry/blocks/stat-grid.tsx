@@ -1,4 +1,4 @@
-import { Badge, Card } from "@quoin-ui/react";
+import { Badge } from "@quoin-ui/react";
 
 export interface Stat {
   label: string;
@@ -12,16 +12,16 @@ const changeTone = { better: "success", worse: "destructive", same: "neutral" } 
 
 export function StatGrid({ stats }: { stats: ReadonlyArray<Stat> }) {
   return (
-    <dl className="grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-4">
+    <dl className="grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))] gap-px overflow-hidden rounded-xl bg-border shadow-card">
       {stats.map((stat) => (
-        <Card key={stat.label} className="gap-2 p-5">
+        <div key={stat.label} className="flex flex-col gap-2 bg-card p-5">
           <dt className="text-sm text-muted-foreground">{stat.label}</dt>
           <dd className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="font-display text-2xl font-semibold tracking-tight">{stat.value}</span>
+            <span className="font-display text-3xl font-semibold tracking-tight">{stat.value}</span>
             {stat.change && <Badge tone={changeTone[stat.change.direction]}>{stat.change.text}</Badge>}
           </dd>
           {stat.detail && <dd className="text-sm text-muted-foreground">{stat.detail}</dd>}
-        </Card>
+        </div>
       ))}
     </dl>
   );

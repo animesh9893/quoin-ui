@@ -18,7 +18,7 @@ export function Stepper({ steps, current, onStepSelect, className }: StepperProp
         const state: StepState = index < current ? "complete" : index === current ? "current" : "upcoming";
         const content = (
           <>
-            <span className={cn("flex shrink-0", stepMarkerRecipe({ state }), stepMarkerLabelRecipe({ state }))}>
+            <span className={cn("flex shrink-0 tabular-nums transition-colors duration-300", stepMarkerRecipe({ state }), stepMarkerLabelRecipe({ state }))}>
               {state === "complete" ? <Check className="size-3.5" strokeWidth={3} /> : index + 1}
             </span>
             <span
@@ -35,7 +35,8 @@ export function Stepper({ steps, current, onStepSelect, className }: StepperProp
           <li
             key={step.id}
             aria-current={state === "current" ? "step" : undefined}
-            className="flex min-w-0 items-center gap-2 not-last:flex-1 not-last:after:h-px not-last:after:min-w-3 not-last:after:flex-1 not-last:after:bg-border"
+            data-complete={state === "complete" ? "" : undefined}
+            className="flex min-w-0 items-center gap-2 not-last:flex-1 not-last:after:h-0.5 not-last:after:min-w-3 not-last:after:flex-1 not-last:after:rounded-full not-last:after:bg-linear-to-r not-last:after:from-signal not-last:after:from-50% not-last:after:to-border not-last:after:to-50% not-last:after:bg-size-[200%_100%] not-last:after:bg-position-[100%_0] not-last:after:transition-[background-position] not-last:after:duration-600 not-last:after:ease-settle data-complete:after:bg-position-[0_0]"
           >
             {state === "complete" && onStepSelect ? (
               <button

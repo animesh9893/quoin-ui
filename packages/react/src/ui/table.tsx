@@ -11,19 +11,19 @@ export function Table({ className, ...props }: ComponentProps<"table">) {
 }
 
 export function TableHeader({ className, ...props }: ComponentProps<"thead">) {
-  return <thead className={cn("border-b border-border text-muted-foreground", className)} {...props} />;
+  return <thead className={cn("bg-muted/60 text-muted-foreground", className)} {...props} />;
 }
 
 export function TableBody({ className, ...props }: ComponentProps<"tbody">) {
-  return <tbody className={cn("divide-y divide-border", className)} {...props} />;
+  return <tbody className={cn("divide-y divide-border/70", className)} {...props} />;
 }
 
 export function TableRow({ className, ...props }: ComponentProps<"tr">) {
-  return <tr className={cn("transition-colors data-selected:bg-primary-soft/50", className)} {...props} />;
+  return <tr className={cn("transition-colors duration-150 hover:bg-muted/50 data-selected:bg-primary-soft/60", className)} {...props} />;
 }
 
 export function TableHead({ className, ...props }: ComponentProps<"th">) {
-  return <th scope="col" className={cn("h-10 whitespace-nowrap px-4 font-medium", className)} {...props} />;
+  return <th scope="col" className={cn("h-9 whitespace-nowrap px-4 text-xs font-medium", className)} {...props} />;
 }
 
 export function TableCell({ className, ...props }: ComponentProps<"td">) {

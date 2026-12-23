@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@quoin-ui/core";
-import { Button, Dialog, DialogContent, DialogTrigger } from "@quoin-ui/react";
+import { Button, Dialog, DialogContent, DialogTrigger, SlidingIndicator } from "@quoin-ui/react";
 import { Menu } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
@@ -29,7 +29,8 @@ export interface AppShellProps {
 
 function NavList({ nav, activeId, onNavigate }: Pick<AppShellProps, "nav" | "activeId" | "onNavigate">) {
   return (
-    <nav aria-label="Main" className="flex flex-col gap-0.5">
+    <nav aria-label="Main" className="relative flex flex-col gap-0.5">
+      <SlidingIndicator target="[aria-current=page]" value={activeId} className="rounded-lg bg-card shadow-key" />
       {nav.map((item) => (
         <a
           key={item.id}
@@ -41,8 +42,8 @@ function NavList({ nav, activeId, onNavigate }: Pick<AppShellProps, "nav" | "act
             onNavigate(item);
           }}
           className={cn(
-            "flex h-9 items-center gap-2.5 rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-4",
-            item.id === activeId && "bg-accent text-foreground",
+            "z-1 flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm font-medium text-muted-foreground outline-none transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-4",
+            item.id === activeId && "text-foreground [&>svg]:text-signal",
           )}
         >
           {item.icon}

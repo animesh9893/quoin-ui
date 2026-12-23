@@ -55,7 +55,7 @@ export function Select<Value extends string>({
         className={cn(
           inputRecipe({ size }),
           inputStyle,
-          "flex cursor-pointer select-none items-center justify-between gap-2 text-left data-popup-open:border-ring",
+          "flex cursor-pointer select-none items-center justify-between gap-2 border-0 text-left shadow-key hover:bg-accent data-invalid:outline-2 data-invalid:outline-destructive",
           className,
         )}
       >
@@ -73,7 +73,7 @@ export function Select<Value extends string>({
               <BaseSelect.Item key={option.value} value={option.value} disabled={option.disabled} className={optionStyle}>
                 <BaseSelect.ItemText className="flex-1">{option.label}</BaseSelect.ItemText>
                 <BaseSelect.ItemIndicator>
-                  <Check className="size-4" />
+                  <Check className="size-4 text-signal" strokeWidth={2.5} />
                 </BaseSelect.ItemIndicator>
               </BaseSelect.Item>
             ))}

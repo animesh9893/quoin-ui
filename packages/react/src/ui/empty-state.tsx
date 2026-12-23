@@ -13,7 +13,7 @@ export interface EmptyStateProps {
 export function EmptyState({ icon, title, description, action, className }: EmptyStateProps) {
   return (
     <div className={cn("flex flex-col items-center gap-2 px-6 py-12 text-center", className)}>
-      {icon && <span className="mb-1 text-muted-foreground [&_svg]:size-6">{icon}</span>}
+      {icon && <span className="mb-2 flex size-12 items-center justify-center rounded-xl bg-card text-signal shadow-key [&_svg]:size-5">{icon}</span>}
       <p className="font-medium">{title}</p>
       {description && <p className="max-w-sm text-sm text-muted-foreground">{description}</p>}
       {action && <div className="mt-3">{action}</div>}

@@ -46,7 +46,7 @@ export function Pricing({ title, plans, currency = "USD", locale, onSelect }: Pr
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-4">
         {plans.map((plan) => (
-          <Card key={plan.id} className={cn("gap-5 p-6", plan.recommended && "border-primary")}>
+          <Card key={plan.id} className={cn("gap-5 p-6", plan.recommended ? "shadow-float" : "bg-transparent")}>
             <div className="flex flex-col gap-1">
               <div className="flex items-center justify-between">
                 <Text as="h3" variant="heading">
@@ -58,16 +58,16 @@ export function Pricing({ title, plans, currency = "USD", locale, onSelect }: Pr
                 {plan.description}
               </Text>
             </div>
-            <p>
-              <span className="font-display text-4xl font-semibold tabular-nums tracking-tight">
+            <p className="flex items-baseline gap-2">
+              <span className="font-display text-5xl font-semibold tracking-tight">
                 {money.format(plan.price[interval])}
               </span>
-              <span className="text-sm text-muted-foreground"> per month</span>
+              <span className="text-sm text-muted-foreground">per month</span>
             </p>
             <ul className="flex flex-1 flex-col gap-2 text-sm">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex gap-2">
-                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-signal" />
                   {feature}
                 </li>
               ))}

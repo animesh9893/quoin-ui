@@ -7,20 +7,24 @@ import type { ComponentProps } from "react";
 import { Spinner } from "./spinner";
 import { disabledStyle, focusRing } from "./styles";
 
-const interaction = {
-  primary: "hover:bg-primary/90",
-  secondary: "hover:bg-secondary/70 data-popup-open:bg-secondary/70",
-  outline: "hover:bg-accent data-popup-open:bg-accent",
-  ghost: "hover:bg-accent data-popup-open:bg-accent",
-  destructive: "hover:bg-destructive/90",
+const solid =
+  "border-0 bg-linear-to-b from-white/14 to-white/0 shadow-solid hover:brightness-110 active:shadow-pressed active:brightness-95";
+const quiet = "border-0 hover:bg-foreground/7 data-popup-open:bg-foreground/7";
+
+const material = {
+  primary: solid,
+  destructive: solid,
+  outline: "border-0 shadow-key hover:bg-accent active:shadow-pressed data-popup-open:bg-accent",
+  secondary: "border-0 bg-foreground/7 hover:bg-foreground/11 data-popup-open:bg-foreground/11",
+  ghost: quiet,
 } as const;
 
 function buttonStyle({ variant, size, fullWidth }: ButtonVariants, className?: string) {
   return cn(
     buttonRecipe({ variant, size, fullWidth }),
     buttonLabelRecipe({ variant, size }),
-    interaction[variant ?? "primary"],
-    "shrink-0 cursor-pointer select-none whitespace-nowrap transition-[background-color,scale] duration-150 active:scale-98 [&_svg]:size-4 [&_svg]:shrink-0",
+    material[variant ?? "primary"],
+    "shrink-0 cursor-pointer select-none whitespace-nowrap transition-[background-color,box-shadow,filter,scale] duration-200 ease-settle active:scale-[0.97] active:duration-75 [&_svg]:size-4 [&_svg]:shrink-0",
     focusRing,
     disabledStyle,
     className,

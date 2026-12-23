@@ -1,5 +1,5 @@
-import { contrast, createTheme, themes, themeToCss, toCssColor, toHex, type Theme } from "@quoin-ui/tokens";
-import { Alert, Badge, Button, Card, Field, Input, Progress, Slider, Switch, Text, useTheme } from "@quoin-ui/react";
+import { contrast, createTheme, themes, themeToCss, toCssColor, type Theme } from "@quoin-ui/tokens";
+import { Alert, Badge, Button, Field, Input, Progress, Slider, Switch, Text, useTheme } from "@quoin-ui/react";
 import { cn } from "@quoin-ui/core";
 import { useMemo, useState, type CSSProperties } from "react";
 import { Code, PageHeader } from "../parts";
@@ -13,7 +13,7 @@ function scopedVars(theme: Theme, mode: "light" | "dark"): CSSProperties {
 function Sample({ theme, mode }: { theme: Theme; mode: "light" | "dark" }) {
   const [on, setOn] = useState(true);
   return (
-    <div style={scopedVars(theme, mode)} className="flex flex-col gap-4 rounded-xl border border-border bg-background p-5 text-foreground">
+    <div style={scopedVars(theme, mode)} className={cn("flex flex-col gap-4 rounded-2xl bg-background p-6 text-foreground shadow-card", mode === "dark" && "dark")}>
       <div className="flex items-center justify-between">
         <Text variant="heading">{mode === "light" ? "Light" : "Dark"}</Text>
         <Badge tone="primary">Active</Badge>
@@ -34,28 +34,47 @@ function Sample({ theme, mode }: { theme: Theme; mode: "light" | "dark" }) {
   );
 }
 
+const isHex = (value: string) => /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value.trim());
+
+function ColourField({ label, value, onChange }: { label: string; value: string; onChange: (hex: string) => void }) {
+  return (
+    <Field label={label} error={isHex(value) ? undefined : "Use a hex colour such as #17324d"}>
+      <div className="flex gap-2">
+        <input
+          type="color"
+          aria-label={`Pick a colour for ${label.toLowerCase()}`}
+          value={/^#[0-9a-f]{6}$/i.test(value) ? value : "#000000"}
+          onChange={(e) => onChange(e.target.value)}
+          className="h-10 w-12 shrink-0 cursor-pointer rounded-lg bg-card p-1 shadow-key"
+        />
+        <Input value={value} onChange={(e) => onChange(e.target.value)} spellCheck={false} />
+      </div>
+    </Field>
+  );
+}
+
 export function ThemesPage() {
   const { theme: activeTheme, resolvedMode, setTheme } = useTheme();
-  const [hex, setHex] = useState("#0f766e");
+  const [hex, setHex] = useState("#17324d");
+  const [signal, setSignal] = useState("#12a594");
   const [radius, setRadius] = useState(10);
   const custom = useMemo(() => {
     try {
-      return createTheme({ name: "brand", primary: hex, radius });
+      return createTheme({ name: "brand", primary: hex, signal, radius });
     } catch {
       return null;
     }
-  }, [hex, radius]);
+  }, [hex, signal, radius]);
 
   return (
     <>
       <PageHeader title="Themes">
-        A theme is one brand colour, a grey tint and a corner radius. Everything else is worked out, and every text pair is
+        A theme is a button colour, a signal colour for anything switched on, and a corner radius. Everything else is worked out, and every text pair is
         checked against WCAG AA.
       </PageHeader>
 
-      <div className="mb-14 grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))] gap-4">
+      <div className="mb-14 grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-4">
         {themes.map((theme) => {
-          const palette = theme[resolvedMode];
           const active = theme.name === activeTheme;
           return (
             <button
@@ -63,19 +82,23 @@ export function ThemesPage() {
               type="button"
               aria-pressed={active}
               onClick={() => setTheme(theme.name)}
-              className="cursor-pointer rounded-xl text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              style={scopedVars(theme, resolvedMode)}
+              className={cn(
+                "flex cursor-pointer flex-col gap-8 rounded-2xl bg-background p-5 text-left text-foreground shadow-card outline-2 outline-offset-2 outline-transparent transition-[scale,outline-color] duration-400 ease-spring hover:scale-[1.015] active:scale-[0.985] focus-visible:outline-ring",
+                active && "outline-foreground",
+              )}
             >
-              <Card className={cn("gap-3 p-4 transition-colors", active ? "border-primary" : "hover:border-input")}>
-                <span aria-hidden className="flex h-14 overflow-hidden rounded-md">
-                  {(["primary", "foreground", "muted-foreground", "input", "secondary"] as const).map((name) => (
-                    <span key={name} className="flex-1" style={{ background: toCssColor(palette[name]) }} />
-                  ))}
+              <span aria-hidden className="flex items-center gap-2.5">
+                <span className="h-9 flex-1 rounded-lg bg-primary bg-linear-to-b from-white/14 to-white/0 shadow-solid" />
+                <span className="h-9 w-12 rounded-lg bg-card shadow-key" />
+                <span className="flex h-6 w-10 justify-end rounded-full bg-signal p-0.5 shadow-well">
+                  <span className="size-5 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.35)]" />
                 </span>
-                <span className="flex items-center justify-between">
-                  <span className="text-sm font-medium capitalize">{theme.name}</span>
-                  <span className="text-sm text-muted-foreground">{theme.radius}px</span>
-                </span>
-              </Card>
+              </span>
+              <span className="flex items-baseline justify-between">
+                <span className="font-display text-lg font-semibold capitalize tracking-tight">{theme.name}</span>
+                <span className="text-sm text-muted-foreground">{theme.radius === 0 ? "Square" : `${theme.radius}px corners`}</span>
+              </span>
             </button>
           );
         })}
@@ -83,21 +106,11 @@ export function ThemesPage() {
 
       <section className="flex flex-col gap-5">
         <Text as="h2" variant="title">
-          Make a theme from a brand colour
+          Make your own
         </Text>
-        <div className="grid items-start gap-6 md:grid-cols-2">
-          <Field label="Brand colour" error={custom ? undefined : "Use a hex colour such as #0f766e"}>
-            <div className="flex gap-2">
-              <input
-                type="color"
-                aria-label="Pick brand colour"
-                value={custom ? toHex(custom.light.primary) : "#000000"}
-                onChange={(e) => setHex(e.target.value)}
-                className="h-10 w-14 cursor-pointer rounded-lg border border-input bg-card p-1"
-              />
-              <Input value={hex} onChange={(e) => setHex(e.target.value)} spellCheck={false} />
-            </div>
-          </Field>
+        <div className="grid items-start gap-6 md:grid-cols-3">
+          <ColourField label="Buttons" value={hex} onChange={setHex} />
+          <ColourField label="Signal" value={signal} onChange={setSignal} />
           <Slider label="Corner radius" value={radius} onValueChange={setRadius} min={0} max={20} formatValue={(v) => `${v}px`} />
         </div>
         {custom ? (

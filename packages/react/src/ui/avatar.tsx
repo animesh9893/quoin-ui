@@ -21,7 +21,7 @@ export function Avatar({ name, src, size, className }: AvatarProps) {
     <BaseAvatar.Root
       role="img"
       aria-label={name}
-      className={cn(avatarRecipe({ size }), avatarLabelRecipe({ size }), "inline-flex shrink-0 select-none", className)}
+      className={cn(avatarRecipe({ size }), avatarLabelRecipe({ size }), "inline-flex shrink-0 select-none inset-ring inset-ring-foreground/8", className)}
     >
       {src && <BaseAvatar.Image src={src} alt="" className="size-full object-cover" />}
       <BaseAvatar.Fallback>{initials(name)}</BaseAvatar.Fallback>

@@ -26,7 +26,7 @@ export function Switch({ label, description, checked, onCheckedChange, disabled,
         <Text className={textRecipe({ variant: "label" })}>{label}</Text>
         {description && <Text className={textRecipe({ variant: "small", muted: true })}>{description}</Text>}
       </View>
-      <View className={cn("h-7 w-12 justify-center rounded-full p-0.5", checked ? "items-end bg-primary" : "items-start bg-input")}>
+      <View className={cn("h-7 w-12 justify-center rounded-full p-0.5", checked ? "items-end bg-signal" : "items-start bg-control")}>
         <View className="h-6 w-6 rounded-full bg-card" />
       </View>
     </Pressable>

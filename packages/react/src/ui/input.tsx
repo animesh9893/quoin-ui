@@ -5,8 +5,8 @@ import type { ComponentProps } from "react";
 import { disabledStyle } from "./styles";
 
 export const inputStyle = cn(
-  "outline-none transition-colors placeholder:text-muted-foreground",
-  "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25",
+  "shadow-well outline-none transition-[border-color,outline-color,background-color] duration-200 placeholder:text-muted-foreground hover:border-control",
+  "outline-4 outline-transparent focus-visible:border-ring focus-visible:outline-ring/22",
   "data-invalid:border-destructive aria-invalid:border-destructive",
   disabledStyle,
 );

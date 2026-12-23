@@ -32,9 +32,9 @@ export function Slider({ label, value, onValueChange, min, max, step, disabled, 
         <span className="tabular-nums text-muted-foreground">{formatValue ? formatValue(value) : value}</span>
       </div>
       <BaseSlider.Control className="flex h-6 cursor-pointer touch-none items-center">
-        <BaseSlider.Track className="h-1.5 w-full rounded-full bg-secondary">
-          <BaseSlider.Indicator className="rounded-full bg-primary" />
-          <BaseSlider.Thumb className="size-5 rounded-full border-2 border-primary bg-card shadow-raised has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring" />
+        <BaseSlider.Track className="h-1.5 w-full rounded-full bg-secondary shadow-well">
+          <BaseSlider.Indicator className="rounded-full bg-signal" />
+          <BaseSlider.Thumb className="size-5 rounded-full bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.1),0_2px_5px_rgb(0_0_0/0.28)] transition-[scale] duration-300 ease-spring hover:scale-110 data-dragging:scale-125 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring" />
         </BaseSlider.Track>
       </BaseSlider.Control>
     </BaseSlider.Root>

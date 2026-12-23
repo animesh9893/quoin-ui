@@ -17,11 +17,11 @@ export function Progress({ value, label, showLabel = false, className }: Progres
         <BaseProgress.Label className="font-medium">{label}</BaseProgress.Label>
         <BaseProgress.Value className="tabular-nums text-muted-foreground" />
       </div>
-      <BaseProgress.Track className={progressTrackRecipe()}>
+      <BaseProgress.Track className={cn(progressTrackRecipe(), "shadow-well")}>
         <BaseProgress.Indicator
           className={cn(
             progressFillRecipe(),
-            "transition-[width] duration-300 ease-settle data-indeterminate:w-1/3 data-indeterminate:animate-pulse",
+            "transition-[width] duration-700 ease-settle data-indeterminate:w-1/3 data-indeterminate:animate-pulse",
           )}
         />
       </BaseProgress.Track>

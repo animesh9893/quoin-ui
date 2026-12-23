@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { Checkout } from "registry/flows/checkout";
 import { Onboarding } from "registry/flows/onboarding";
 import { countries } from "../data";
-import { Code, Example, PageHeader } from "../parts";
+import { Code, PageHeader, Showcase } from "../parts";
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -16,12 +16,13 @@ export function FlowsPage() {
         Multi-step journeys built on a small engine that handles branching, validation, retries and resuming. The engine has
         no UI, so the same flow runs in React Native.
       </PageHeader>
-      <Example title="Onboarding" description="Choose “Just me” and the invite step disappears." install="onboarding">
-        <div className="mx-auto max-w-xl">
+      <Showcase title="Onboarding" description="Choose “Just me” and the invite step disappears." item="onboarding">
+        <div className="rounded-2xl bg-card px-5 py-10 shadow-card *:mx-auto *:max-w-xl">
           <Onboarding onComplete={() => wait(1000)} onOpenWorkspace={() => toast.show({ title: "Opening workspace" })} />
         </div>
-      </Example>
-      <Example title="Checkout" description="The first payment is declined, so you can see the retry." install="checkout">
+      </Showcase>
+      <Showcase title="Checkout" description="The first payment is declined, so you can see the retry." item="checkout">
+        <div className="rounded-2xl bg-card p-5 shadow-card md:p-10">
         <Checkout
           currency="USD"
           countries={countries}
@@ -40,8 +41,9 @@ export function FlowsPage() {
             if (attempts.current === 1) throw new Error("Your bank declined the payment. Try again or use another card.");
           }}
         />
-      </Example>
-      <Example title="Write your own">
+        </div>
+      </Showcase>
+      <Showcase title="Write your own">
         <Code>{`const flow = useFlow({
   initialData: { plan: "team", seats: 5 },
   steps: [
@@ -51,7 +53,7 @@ export function FlowsPage() {
   ],
   onComplete: createSubscription,
 });`}</Code>
-      </Example>
+      </Showcase>
     </>
   );
 }

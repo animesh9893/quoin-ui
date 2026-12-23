@@ -1,77 +1,137 @@
-import { Button, Text, useToast } from "@quoin-ui/react";
 import { cn } from "@quoin-ui/core";
+import { Button, Text, useToast } from "@quoin-ui/react";
 import { Check, Copy } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
+function useCopy(text: string) {
+  const [copied, setCopied] = useState(false);
+  const toast = useToast();
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      toast.show({ title: "Couldn't copy", description: "Select the text and copy it by hand.", tone: "destructive" });
+    }
+  };
+  return { copied, copy };
+}
+
+function CopyIcon({ copied }: { copied: boolean }) {
+  const icon = "col-start-1 row-start-1 transition-[scale,opacity] duration-300 ease-spring";
+  return (
+    <span className="grid">
+      <Copy className={cn(icon, copied && "scale-50 opacity-0")} />
+      <Check className={cn(icon, "text-signal", !copied && "scale-50 opacity-0")} strokeWidth={2.5} />
+    </span>
+  );
+}
+
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <header className="mb-10 flex max-w-2xl flex-col gap-2">
-      <Text as="h1" variant="display">
+    <header className="mb-12 flex max-w-2xl flex-col gap-3 pt-6 md:pt-10">
+      <Text as="h1" variant="display" className="text-5xl">
         {title}
       </Text>
-      <Text muted>{children}</Text>
+      <Text muted className="text-pretty">
+        {children}
+      </Text>
     </header>
   );
 }
 
 export function Code({ children, className }: { children: string; className?: string }) {
-  const [copied, setCopied] = useState(false);
-  const toast = useToast();
+  const { copied, copy } = useCopy(children);
   return (
-    <div className={cn("relative rounded-lg border border-border bg-muted", className)}>
-      <pre tabIndex={0} className="overflow-x-auto p-4 pr-14 font-mono text-sm leading-relaxed outline-none focus-visible:outline-2 focus-visible:outline-ring">
+    <div className={cn("relative rounded-xl bg-card shadow-card", className)}>
+      <pre
+        tabIndex={0}
+        className="overflow-x-auto rounded-xl p-4 pr-14 font-mono text-xs leading-relaxed outline-none focus-visible:outline-2 focus-visible:outline-ring"
+      >
         <code>{children}</code>
       </pre>
       <Button
         variant="ghost"
         size="icon-sm"
         aria-label={copied ? "Copied" : "Copy code"}
-        className="absolute right-2 top-2.5"
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(children);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 1500);
-          } catch {
-            toast.show({ title: "Couldn't copy", description: "Select the text and copy it by hand.", tone: "destructive" });
-          }
-        }}
+        className="absolute right-2 top-2"
+        onClick={copy}
       >
-        {copied ? <Check /> : <Copy />}
+        <CopyIcon copied={copied} />
       </Button>
     </div>
   );
 }
 
-export function Example({
+/** Copies the command that adds a registry item to a project. */
+export function InstallButton({ item }: { item: string }) {
+  const { copied, copy } = useCopy(`npx shadcn@latest add @quoin/${item}`);
+  return (
+    <Button
+      variant="ghost"
+      size="sm"
+      className="font-mono text-xs font-normal text-muted-foreground"
+      aria-label={copied ? "Copied" : `Copy the install command for ${item}`}
+      onClick={copy}
+    >
+      add {item}
+      <CopyIcon copied={copied} />
+    </Button>
+  );
+}
+
+/** One component in the gallery. */
+export function Specimen({
+  title,
+  item,
+  className,
+  children,
+}: {
+  title: string;
+  item: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className={cn("flex min-w-0 flex-col rounded-2xl bg-card shadow-card", className)}>
+      <div className="flex items-center justify-between pl-5 pr-2 pt-2">
+        <h2 className="text-sm font-medium">{title}</h2>
+        <InstallButton item={item} />
+      </div>
+      <div className="flex flex-1 flex-col p-5 pt-4">{children}</div>
+    </section>
+  );
+}
+
+/** A full-width block or flow, shown on the page itself. */
+export function Showcase({
   title,
   description,
-  install,
-  flush,
+  item,
   children,
 }: {
   title: string;
   description?: string;
-  /** Registry item name. */
-  install?: string;
-  /** For previews that draw their own frame. */
-  flush?: boolean;
+  item?: string;
   children: ReactNode;
 }) {
   return (
-    <section className="mb-14 flex flex-col gap-3">
-      <div>
-        <Text as="h2" variant="heading">
-          {title}
-        </Text>
-        {description && (
-          <Text variant="small" muted>
-            {description}
+    <section className="mb-20 flex flex-col gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <Text as="h2" variant="title">
+            {title}
           </Text>
-        )}
+          {description && (
+            <Text variant="small" muted>
+              {description}
+            </Text>
+          )}
+        </div>
+        {item && <InstallButton item={item} />}
       </div>
-      <div className={cn(!flush && "rounded-xl border border-border p-5 md:p-8")}>{children}</div>
-      {install && <Code>{`npx shadcn@latest add @quoin/${install}`}</Code>}
+      {children}
     </section>
   );
 }

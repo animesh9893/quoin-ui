@@ -22,10 +22,10 @@ export function RadioGroup<Value extends string>({ label, options, value, onValu
             accessibilityHint={option.description}
             accessibilityState={{ checked }}
             onPress={() => onValueChange(option.value)}
-            className={cn("flex-row gap-3 rounded-lg border p-4", checked ? "border-primary bg-primary-soft" : "border-border bg-card")}
+            className={cn("flex-row gap-3 rounded-lg border p-4", checked ? "border-signal bg-primary-soft" : "border-border bg-card")}
           >
-            <View className={cn("h-5 w-5 items-center justify-center rounded-full border", checked ? "border-primary bg-primary" : "border-input bg-card")}>
-              {checked && <View className="h-2 w-2 rounded-full bg-primary-foreground" />}
+            <View className={cn("h-5 w-5 items-center justify-center rounded-full border", checked ? "border-signal bg-signal" : "border-control bg-card")}>
+              {checked && <View className="h-2 w-2 rounded-full bg-signal-foreground" />}
             </View>
             <View className="flex-1 gap-0.5">
               <Text className={textRecipe({ variant: "label" })}>{option.label}</Text>

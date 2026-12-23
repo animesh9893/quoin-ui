@@ -9,7 +9,8 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource-variable/martian-mono": "^5.3.1",
+    "@fontsource-variable/mona-sans": "^5.3.1",
     "@quoin-ui/core": "workspace:*",
     "@quoin-ui/react": "workspace:*",
     "@quoin-ui/tokens": "workspace:*",

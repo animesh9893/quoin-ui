@@ -17,5 +17,5 @@ test("recipes use semantic colours, never raw palette steps", () => {
 
 test("consumer classes override recipe classes", () => {
   expect(cn(buttonRecipe(), "bg-success").split(" ")).not.toContain("bg-primary");
-  expect(cn("shadow-raised", "shadow-overlay")).toBe("shadow-overlay");
+  expect(cn("shadow-key", "shadow-none")).toBe("shadow-none");
 });

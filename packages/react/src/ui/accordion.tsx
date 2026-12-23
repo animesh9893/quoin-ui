@@ -29,10 +29,10 @@ export function Accordion({ items, defaultOpen, multiple, className }: Accordion
               )}
             >
               {item.title}
-              <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-data-panel-open:rotate-180" />
+              <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-400 ease-spring group-data-panel-open:rotate-180" />
             </BaseAccordion.Trigger>
           </BaseAccordion.Header>
-          <BaseAccordion.Panel className="h-(--accordion-panel-height) overflow-hidden text-sm text-muted-foreground transition-[height] duration-200 ease-settle data-ending-style:h-0 data-starting-style:h-0">
+          <BaseAccordion.Panel className="h-(--accordion-panel-height) overflow-hidden text-sm text-muted-foreground transition-[height] duration-350 ease-settle data-ending-style:h-0 data-starting-style:h-0">
             <div className="max-w-prose pb-4">{item.content}</div>
           </BaseAccordion.Panel>
         </BaseAccordion.Item>

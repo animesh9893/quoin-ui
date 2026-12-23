@@ -60,12 +60,29 @@ Every component is available the same way (`@quoin/button`) if a site needs to t
 ```ts
 import { createTheme, themeToCss } from "@quoin-ui/tokens";
 
-const harbour = createTheme({ name: "harbour", primary: "#0f766e", radius: 8 });
+const harbour = createTheme({
+  name: "harbour",
+  primary: "#17324d", // buttons
+  signal: "#12a594", // anything switched on, selected or in progress
+  radius: 8,
+});
 console.log(themeToCss(harbour)); // paste into the site's CSS, then use theme="harbour"
 ```
 
 The Themes page in the showcase does this visually. Contrast is corrected automatically, and
 colours you set through `overrides` are left exactly as you give them.
+
+### Fonts
+
+Components use the system font until you set one. The showcase uses Mona Sans:
+
+```css
+@import "@fontsource-variable/mona-sans";
+:root, [data-theme] {
+  --font-body: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-body);
+}
+```
 
 ## React Native
 

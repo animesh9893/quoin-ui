@@ -1,7 +1,8 @@
-import { Button, SegmentedControl, Select, Text, useTheme, type ColorMode, type Density } from "@quoin-ui/react";
-import { Blocks, BookOpen, Component, Monitor, Moon, Palette, Search, Sun, Workflow } from "lucide-react";
-import { useEffect, useState, type ReactElement } from "react";
-import { AppShell, type NavItem } from "registry/blocks/app-shell";
+import { cn } from "@quoin-ui/core";
+import { Button, Kbd, SlidingIndicator, Tooltip, useTheme } from "@quoin-ui/react";
+import { themes, toCssColor } from "@quoin-ui/tokens";
+import { Blocks, Component, Home, Moon, Palette, Search, Sun, Workflow } from "lucide-react";
+import { useEffect, useState, type ReactElement, type ReactNode } from "react";
 import { CommandPalette } from "registry/blocks/command-palette";
 import { BlocksPage } from "./pages/blocks";
 import { ComponentsPage } from "./pages/components";
@@ -9,20 +10,15 @@ import { FlowsPage } from "./pages/flows";
 import { StartPage } from "./pages/start";
 import { ThemesPage } from "./pages/themes";
 
-const pages: ReadonlyArray<NavItem & { page: ReactElement }> = [
-  { id: "start", label: "Get started", href: "#start", icon: <BookOpen />, page: <StartPage /> },
-  { id: "themes", label: "Themes", href: "#themes", icon: <Palette />, page: <ThemesPage /> },
-  { id: "components", label: "Components", href: "#components", icon: <Component />, page: <ComponentsPage /> },
-  { id: "blocks", label: "Blocks", href: "#blocks", icon: <Blocks />, page: <BlocksPage /> },
-  { id: "flows", label: "Flows", href: "#flows", icon: <Workflow />, page: <FlowsPage /> },
+const pages: ReadonlyArray<{ id: string; label: string; icon: ReactNode; page: ReactElement }> = [
+  { id: "start", label: "Overview", icon: <Home />, page: <StartPage /> },
+  { id: "components", label: "Components", icon: <Component />, page: <ComponentsPage /> },
+  { id: "blocks", label: "Blocks", icon: <Blocks />, page: <BlocksPage /> },
+  { id: "flows", label: "Flows", icon: <Workflow />, page: <FlowsPage /> },
+  { id: "themes", label: "Themes", icon: <Palette />, page: <ThemesPage /> },
 ];
 
-const themeOptions = [
-  { value: "quarry", label: "Quarry" },
-  { value: "moss", label: "Moss" },
-  { value: "mono", label: "Mono" },
-  { value: "plum", label: "Plum" },
-];
+const title = (name: string) => name.replace(/^./, (c) => c.toUpperCase());
 
 function useHash() {
   const [hash, setHash] = useState(() => location.hash.slice(1));
@@ -34,72 +30,112 @@ function useHash() {
   return hash;
 }
 
+function ThemeDots() {
+  const { theme: active, resolvedMode, setTheme } = useTheme();
+  return (
+    <div role="group" aria-label="Theme" className="flex">
+      {themes.map((theme) => {
+        const palette = theme[resolvedMode];
+        return (
+          <Tooltip key={theme.name} content={title(theme.name)} side="bottom">
+            <button
+              type="button"
+              aria-label={title(theme.name)}
+              aria-pressed={theme.name === active}
+              onClick={() => setTheme(theme.name)}
+              className="group flex size-7 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <span
+                className={cn(
+                  "size-4 rounded-full shadow-key transition-[scale,box-shadow] duration-400 ease-spring group-hover:scale-115",
+                  theme.name === active && "outline-2 outline-offset-2 outline-foreground",
+                )}
+                style={{
+                  background: `linear-gradient(135deg, ${toCssColor(palette.primary)} 50%, ${toCssColor(palette.signal)} 50%)`,
+                }}
+              />
+            </button>
+          </Tooltip>
+        );
+      })}
+    </div>
+  );
+}
+
+function ModeToggle() {
+  const { resolvedMode, setMode } = useTheme();
+  const isDark = resolvedMode === "dark";
+  const icon = "col-start-1 row-start-1 transition-[rotate,scale,opacity] duration-500 ease-spring";
+  return (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      aria-label={isDark ? "Use light mode" : "Use dark mode"}
+      onClick={() => setMode(isDark ? "light" : "dark")}
+    >
+      <span className="grid">
+        <Sun className={cn(icon, isDark && "rotate-90 scale-0 opacity-0")} />
+        <Moon className={cn(icon, !isDark && "-rotate-90 scale-0 opacity-0")} />
+      </span>
+    </Button>
+  );
+}
+
 export function App() {
   const hash = useHash();
   const active = pages.find((p) => p.id === hash) ?? pages[0]!;
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const { theme, mode, density, setTheme, setMode, setDensity } = useTheme();
+  const { setTheme, setMode } = useTheme();
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = `${active.label} · Quoin UI`;
+    document.title = active.id === "start" ? "Quoin UI" : `${active.label} · Quoin UI`;
   }, [active]);
 
   return (
-    <>
-      <AppShell
-        brand={
-          <span className="flex items-center gap-2 text-base font-semibold">
-            <svg viewBox="0 0 16 16" className="size-4 fill-primary" aria-hidden>
-              <path d="M1 1h9v4H5v5H1zM12 6h3v9H6v-3h6z" />
-            </svg>
-            Quoin UI
-          </span>
-        }
-        nav={pages}
-        activeId={active.id}
-        header={
-          <Button variant="outline" size="sm" onClick={() => setPaletteOpen(true)}>
+    <div className="mx-auto max-w-[88rem] px-4 md:px-8">
+      <header className="sticky top-3 z-40 mt-3 flex flex-wrap items-center gap-x-2 rounded-2xl bg-card/85 p-1.5 shadow-card backdrop-blur-xl">
+        <a
+          href="#start"
+          className="flex h-9 items-center gap-2 rounded-lg px-2.5 font-display font-semibold tracking-tight outline-none focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          <svg viewBox="0 0 16 16" className="size-4" aria-hidden>
+            <path d="M1 1h9v4H5v5H1z" className="fill-foreground" />
+            <path d="M12 6h3v9H6v-3h6z" className="fill-signal" />
+          </svg>
+          Quoin
+        </a>
+        <nav aria-label="Main" className="relative flex max-md:order-last max-md:w-full max-md:overflow-x-auto">
+          <SlidingIndicator
+            target="[aria-current=page]"
+            value={active.id}
+            className="rounded-lg bg-foreground/7"
+          />
+          {pages.map((page) => (
+            <a
+              key={page.id}
+              href={`#${page.id}`}
+              aria-current={page === active ? "page" : undefined}
+              className="z-1 flex h-9 items-center rounded-lg px-3 text-sm font-medium text-muted-foreground outline-none transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-[current=page]:text-foreground"
+            >
+              {page.label}
+            </a>
+          ))}
+        </nav>
+        <div className="ml-auto flex items-center gap-1">
+          <Button variant="ghost" size="sm" onClick={() => setPaletteOpen(true)} aria-label="Search">
             <Search />
-            <span className="max-sm:sr-only">Search</span>
+            <Kbd className="max-lg:hidden">Ctrl K</Kbd>
           </Button>
-        }
-        actions={
-          <>
-            <Select aria-label="Theme" options={themeOptions} value={theme} onValueChange={setTheme} className="h-8 w-28" />
-            <SegmentedControl<ColorMode>
-              label="Colour mode"
-              value={mode}
-              onValueChange={setMode}
-              className="max-sm:hidden"
-              options={[
-                { value: "light", label: <Sun />, ariaLabel: "Light" },
-                { value: "dark", label: <Moon />, ariaLabel: "Dark" },
-                { value: "system", label: <Monitor />, ariaLabel: "Match system" },
-              ]}
-            />
-          </>
-        }
-        sidebarFooter={
-          <div className="flex flex-col gap-1.5 px-2.5 pb-2">
-            <Text variant="small" muted>
-              Density
-            </Text>
-            <SegmentedControl<Density>
-              label="Density"
-              value={density}
-              onValueChange={setDensity}
-              options={[
-                { value: "compact", label: "S", ariaLabel: "Compact" },
-                { value: "default", label: "M", ariaLabel: "Default" },
-                { value: "comfortable", label: "L", ariaLabel: "Comfortable" },
-              ]}
-            />
-          </div>
-        }
-      >
-        <div className="mx-auto max-w-5xl pb-16 pt-4">{active.page}</div>
-      </AppShell>
+          <ThemeDots />
+          <ModeToggle />
+        </div>
+      </header>
+
+      <main key={active.id} className="pb-24">
+        {active.page}
+      </main>
+
       <CommandPalette
         open={paletteOpen}
         onOpenChange={setPaletteOpen}
@@ -119,11 +155,11 @@ export function App() {
           {
             label: "Theme",
             items: [
-              ...themeOptions.map((t) => ({
-                id: t.value,
-                label: `Use ${t.label}`,
+              ...themes.map((t) => ({
+                id: t.name,
+                label: `Use ${title(t.name)}`,
                 icon: <Palette />,
-                run: () => setTheme(t.value),
+                run: () => setTheme(t.name),
               })),
               { id: "dark", label: "Dark mode", icon: <Moon />, run: () => setMode("dark") },
               { id: "light", label: "Light mode", icon: <Sun />, run: () => setMode("light") },
@@ -131,6 +167,6 @@ export function App() {
           },
         ]}
       />
-    </>
+    </div>
   );
 }

@@ -31,7 +31,7 @@ export function Field({
     <BaseField.Description className="text-sm text-muted-foreground">{description}</BaseField.Description>
   );
   const errorNode = (
-    <BaseField.Error match={Boolean(error)} className="text-sm text-destructive-soft-foreground">
+    <BaseField.Error match={Boolean(error)} className="text-sm text-destructive-soft-foreground transition-[opacity,translate] duration-300 ease-settle data-starting-style:-translate-y-1 data-starting-style:opacity-0">
       {error}
     </BaseField.Error>
   );

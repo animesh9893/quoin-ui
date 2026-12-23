@@ -64,7 +64,7 @@ export function Combobox<Value extends string>({
                 <BaseCombobox.Item key={option.value} value={option} disabled={option.disabled} className={optionStyle}>
                   <span className="flex-1">{option.label}</span>
                   <BaseCombobox.ItemIndicator>
-                    <Check className="size-4" />
+                    <Check className="size-4 text-signal" strokeWidth={2.5} />
                   </BaseCombobox.ItemIndicator>
                 </BaseCombobox.Item>
               )}

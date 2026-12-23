@@ -1,20 +1,22 @@
 import { oklch } from "./color";
 import { createTheme } from "./theme";
 
-/** Cool stone greys with cobalt. The default. */
+/** Cool grey body, ink keys, one orange signal. The default. */
 export const quarry = createTheme({
   name: "quarry",
-  primary: oklch(0.5, 0.19, 261),
-  neutral: { hue: 255, chroma: 0.009 },
+  primary: oklch(0.25, 0.012, 260),
+  signal: oklch(0.67, 0.21, 41),
+  neutral: { hue: 258, chroma: 0.006 },
   radius: 10,
 });
 
-/** Deep green on faintly green greys, tighter corners. */
+/** Bottle green on grey-green stone, tighter corners. */
 export const moss = createTheme({
   name: "moss",
-  primary: oklch(0.44, 0.095, 158),
-  neutral: { hue: 150, chroma: 0.008 },
-  radius: 6,
+  primary: oklch(0.38, 0.075, 162),
+  signal: oklch(0.6, 0.14, 152),
+  neutral: { hue: 150, chroma: 0.009 },
+  radius: 7,
 });
 
 /** Pure greyscale and square corners, for editorial and brand-led sites. */
@@ -23,15 +25,15 @@ export const mono = createTheme({
   primary: oklch(0.2),
   neutral: { hue: 0, chroma: 0 },
   radius: 0,
-  overrides: { dark: { primary: oklch(0.95), "primary-foreground": oklch(0.18), ring: oklch(0.95) } },
 });
 
-/** Raspberry with generous rounding, for consumer products. */
+/** Aubergine keys with a hot pink signal and generous rounding. */
 export const plum = createTheme({
   name: "plum",
-  primary: oklch(0.53, 0.2, 358),
-  neutral: { hue: 330, chroma: 0.009 },
-  radius: 16,
+  primary: oklch(0.36, 0.115, 338),
+  signal: oklch(0.62, 0.23, 356),
+  neutral: { hue: 335, chroma: 0.009 },
+  radius: 14,
 });
 
 export const defaultTheme = quarry;

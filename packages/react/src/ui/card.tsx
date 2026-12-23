@@ -2,7 +2,7 @@ import { cardRecipe, cn } from "@quoin-ui/core";
 import type { ComponentProps } from "react";
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn(cardRecipe(), "text-card-foreground", className)} {...props} />;
+  return <div className={cn(cardRecipe(), "border-0 text-card-foreground shadow-card", className)} {...props} />;
 }
 
 export function CardHeader({ className, ...props }: ComponentProps<"div">) {

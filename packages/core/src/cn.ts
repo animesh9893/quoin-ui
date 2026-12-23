@@ -2,7 +2,7 @@ import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
 const merge = extendTailwindMerge({
-  extend: { theme: { shadow: ["raised", "overlay"], font: ["display"], ease: ["settle"] } },
+  extend: { theme: { shadow: ["key", "solid", "pressed", "well", "card", "float"], font: ["display"], ease: ["settle", "spring"] } },
 });
 
 /** Join class names; later Tailwind classes win over earlier conflicting ones. */

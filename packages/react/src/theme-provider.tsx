@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 export type ColorMode = "light" | "dark" | "system";
 export type Density = "compact" | "default" | "comfortable";
@@ -57,6 +57,7 @@ export function ThemeProvider({
   const [settings, setSettings] = useState<ThemeSettings>({ theme, mode, density });
   const [systemDark, setSystemDark] = useState(false);
   const [ready, setReady] = useState(false);
+  const painted = useRef(false);
 
   // Read the browser after mount, so server and client render the same HTML first.
   useEffect(() => {
@@ -74,9 +75,21 @@ export function ThemeProvider({
   useEffect(() => {
     if (!ready) return;
     const root = document.documentElement;
-    root.dataset.theme = settings.theme;
-    root.dataset.density = settings.density;
-    root.classList.toggle("dark", resolvedMode === "dark");
+    const isDark = resolvedMode === "dark";
+    const apply = () => {
+      root.dataset.theme = settings.theme;
+      root.dataset.density = settings.density;
+      root.classList.toggle("dark", isDark);
+    };
+    const recolours = root.dataset.theme !== settings.theme || root.classList.contains("dark") !== isDark;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (painted.current && recolours && !calm && document.startViewTransition) {
+      // A quick second change skips the first fade, which rejects `ready`. That is expected.
+      document.startViewTransition(apply).ready.catch(() => {});
+    } else {
+      apply();
+    }
+    painted.current = true;
   }, [ready, settings, resolvedMode]);
 
   const value = useMemo<ThemeContextValue>(() => {

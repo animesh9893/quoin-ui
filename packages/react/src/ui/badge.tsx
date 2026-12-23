@@ -4,7 +4,7 @@ import type { ComponentProps } from "react";
 export function Badge({ tone, className, ...props }: ComponentProps<"span"> & { tone?: Tone }) {
   return (
     <span
-      className={cn(badgeRecipe({ tone }), badgeLabelRecipe({ tone }), "inline-flex w-fit self-auto whitespace-nowrap", className)}
+      className={cn(badgeRecipe({ tone }), badgeLabelRecipe({ tone }), "inline-flex w-fit self-auto inset-ring inset-ring-current/10 whitespace-nowrap", className)}
       {...props}
     />
   );
