@@ -1,0 +1,139 @@
+import { Badge, Button, useToast } from "@quoin-ui/react";
+import { FileText, Home, Users } from "lucide-react";
+import { useState } from "react";
+import { AppShell } from "registry/blocks/app-shell";
+import { DataTable, type Column } from "registry/blocks/data-table";
+import { Pricing } from "registry/blocks/pricing";
+import { SettingsForm } from "registry/blocks/settings-form";
+import { SignIn } from "registry/blocks/sign-in";
+import { StatGrid } from "registry/blocks/stat-grid";
+import { invoices as allInvoices, type Invoice } from "../data";
+import { Example, PageHeader } from "../parts";
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const tone = { Paid: "success", Pending: "warning", Overdue: "destructive" } as const;
+
+const columns: ReadonlyArray<Column<Invoice>> = [
+  { id: "id", header: "Invoice", cell: (r) => <span className="font-medium">{r.id}</span>, sortValue: (r) => r.id },
+  { id: "customer", header: "Customer", cell: (r) => r.customer, sortValue: (r) => r.customer },
+  { id: "status", header: "Status", cell: (r) => <Badge tone={tone[r.status]}>{r.status}</Badge>, sortValue: (r) => r.status },
+  { id: "due", header: "Due", cell: (r) => date.format(new Date(r.due)), sortValue: (r) => r.due },
+  { id: "amount", header: "Amount", cell: (r) => money.format(r.amount), sortValue: (r) => r.amount, align: "end" },
+];
+
+export function BlocksPage() {
+  const toast = useToast();
+  const [invoices, setInvoices] = useState(allInvoices);
+  const [section, setSection] = useState("home");
+  return (
+    <>
+      <PageHeader title="Blocks">
+        Whole sections of a page, copied into your project so you can change anything. They run on the same components.
+      </PageHeader>
+
+      <Example title="Data table" description="Search, sort, select and page through rows." install="data-table" flush>
+        <DataTable
+          label="Invoices"
+          rows={invoices}
+          columns={columns}
+          rowId={(r) => r.id}
+          searchText={(r) => `${r.id} ${r.customer} ${r.status}`}
+          searchPlaceholder="Search invoices"
+          pageSize={6}
+          toolbar={
+            invoices.length < allInvoices.length && (
+              <Button variant="outline" size="sm" onClick={() => setInvoices(allInvoices)}>
+                Restore all
+              </Button>
+            )
+          }
+          selectionActions={(rows, clear) => (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                const gone = new Set(rows.map((r) => r.id));
+                const before = invoices;
+                setInvoices(invoices.filter((r) => !gone.has(r.id)));
+                clear();
+                toast.show({
+                  title: `${rows.length} archived`,
+                  action: { label: "Undo", onClick: () => setInvoices(before) },
+                });
+              }}
+            >
+              Archive
+            </Button>
+          )}
+        />
+      </Example>
+
+      <Example title="Stats" install="stat-grid">
+        <StatGrid
+          stats={[
+            { label: "Revenue", value: "$48,210", change: { text: "+12%", direction: "better" }, detail: "Compared with November" },
+            { label: "Refunds", value: "31", change: { text: "+9", direction: "worse" }, detail: "Mostly late deliveries" },
+            { label: "Active customers", value: "1,204", change: { text: "No change", direction: "same" } },
+          ]}
+        />
+      </Example>
+
+      <Example title="App shell" description="This site uses it too. The sidebar becomes a sheet on small screens." install="app-shell" flush>
+        <div className="flex h-80 flex-col overflow-hidden rounded-xl border border-border *:flex-1">
+          <AppShell
+            brand={<span className="font-semibold">Harbour</span>}
+            activeId={section}
+            onNavigate={(item) => setSection(item.id)}
+            nav={[
+              { id: "home", label: "Home", href: "#", icon: <Home /> },
+              { id: "invoices", label: "Invoices", href: "#", icon: <FileText />, badge: <Badge>4</Badge> },
+              { id: "team", label: "Team", href: "#", icon: <Users /> },
+            ]}
+            header={<span className="text-sm font-medium capitalize">{section}</span>}
+            actions={<Button size="sm">New invoice</Button>}
+          >
+            <p className="text-sm text-muted-foreground">Your page goes here.</p>
+          </AppShell>
+        </div>
+      </Example>
+
+      <Example title="Sign in" description="Any password works here except “wrong”." install="sign-in">
+        <SignIn
+          forgotPasswordHref="#blocks"
+          onSubmit={async ({ password }) => {
+            await wait(900);
+            if (password === "wrong") throw new Error("That email and password don't match.");
+            toast.show({ title: "Signed in", tone: "success" });
+          }}
+          providers={<Button variant="outline">Continue with single sign-on</Button>}
+        />
+      </Example>
+
+      <Example title="Pricing" install="pricing">
+        <Pricing
+          title="Plans that grow with you"
+          onSelect={(plan, interval) => toast.show({ title: `${plan.name}, billed ${interval}` })}
+          plans={[
+            { id: "solo", name: "Solo", description: "For one person", price: { monthly: 12, yearly: 9 }, features: ["Unlimited projects", "7-day history"] },
+            { id: "team", name: "Team", description: "For up to 20 people", price: { monthly: 32, yearly: 26 }, features: ["Everything in Solo", "Shared workspaces", "90-day history"], recommended: true },
+            { id: "company", name: "Company", description: "For larger teams", price: { monthly: 90, yearly: 75 }, features: ["Everything in Team", "Single sign-on", "Audit log"] },
+          ]}
+        />
+      </Example>
+
+      <Example title="Settings form" description="Save stays off until something changes." install="settings-form">
+        <SettingsForm
+          initial={{ name: "Ada Lovelace", bio: "", timezone: "utc", weeklyDigest: true }}
+          timezones={[
+            { value: "utc", label: "UTC" },
+            { value: "ist", label: "Kolkata, UTC+5:30" },
+            { value: "est", label: "New York, UTC−5" },
+          ]}
+          onSave={() => wait(900)}
+        />
+      </Example>
+    </>
+  );
+}

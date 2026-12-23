@@ -1,0 +1,2 @@
+/* Lets Tailwind see the class names used by the shared recipes. */
+@source "./dist/**/*.js";

@@ -1,0 +1,16 @@
+{
+  "name": "registry",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": { "./*": "./*.tsx" },
+  "scripts": { "typecheck": "tsc -p ." },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@quoin-ui/core": "workspace:*",
+    "@quoin-ui/react": "workspace:*",
+    "lucide-react": "^1.96.0",
+    "react": "catalog:"
+  },
+  "devDependencies": { "@types/react": "catalog:", "typescript": "catalog:" }
+}

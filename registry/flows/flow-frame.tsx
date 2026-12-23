@@ -1,0 +1,64 @@
+"use client";
+
+import type { UseFlow } from "@quoin-ui/core/react";
+import { Alert, Button, Stepper, Text } from "@quoin-ui/react";
+import { useEffect, useRef, type ReactNode } from "react";
+
+export interface FlowFrameProps<Data> {
+  flow: UseFlow<Data>;
+  title: string;
+  description?: string;
+  submitLabel: string;
+  /** Replaces the whole frame once the flow is complete. */
+  complete: ReactNode;
+  children: ReactNode;
+}
+
+/** Stepper, heading, errors and Back/Continue for any flow. Fill in the current step as children. */
+export function FlowFrame<Data>({ flow, title, description, submitLabel, complete, children }: FlowFrameProps<Data>) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const previousStep = useRef(flow.stepId);
+
+  // Move focus with the step, so keyboard and screen reader users land on the new content.
+  useEffect(() => {
+    if (previousStep.current === flow.stepId) return;
+    previousStep.current = flow.stepId;
+    heading.current?.focus();
+  }, [flow.stepId]);
+
+  if (flow.status === "complete") return complete;
+
+  const busy = flow.status === "validating" || flow.status === "submitting";
+  return (
+    <form
+      noValidate
+      className="flex flex-col gap-6"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void flow.next();
+      }}
+    >
+      <Stepper steps={flow.steps} current={flow.index} onStepSelect={flow.goTo} />
+      <div>
+        <Text as="h2" variant="title" ref={heading} tabIndex={-1} className="outline-none">
+          {title}
+        </Text>
+        {description && <Text muted>{description}</Text>}
+      </div>
+      {flow.submitError && <Alert tone="destructive">{flow.submitError}</Alert>}
+      <div className="flex flex-col gap-4">{children}</div>
+      <div className="flex justify-between gap-2">
+        {flow.isFirst ? (
+          <span />
+        ) : (
+          <Button variant="ghost" onClick={flow.back} disabled={flow.status === "submitting"}>
+            Back
+          </Button>
+        )}
+        <Button type="submit" loading={busy}>
+          {flow.isLast ? submitLabel : "Continue"}
+        </Button>
+      </div>
+    </form>
+  );
+}

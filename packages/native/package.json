@@ -1,0 +1,47 @@
+{
+  "name": "@quoin-ui/native",
+  "version": "0.0.0",
+  "description": "Quoin UI components for React Native, styled with Tailwind classes via Uniwind",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./styles.css": "./styles.css"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p ."
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@quoin-ui/core": "workspace:^",
+    "@quoin-ui/tokens": "workspace:^"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-native": ">=0.81",
+    "uniwind": ">=1.14"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "react": "catalog:",
+    "react-native": "0.88.2",
+    "uniwind": "^1.14.1",
+    "tailwindcss": "catalog:",
+    "@types/react": "catalog:"
+  }
+}

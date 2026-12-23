@@ -1,0 +1,35 @@
+{
+  "name": "@quoin-ui/tokens",
+  "version": "0.0.0",
+  "description": "Quoin UI design tokens: one source for web CSS, Tailwind v4 and React Native",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./theme.css": "./dist/theme.css",
+    "./native.css": "./dist/native.css"
+  },
+  "scripts": {
+    "build": "tsdown && node dist/build-css.js",
+    "typecheck": "tsc -p ."
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "@types/node": "^24"
+  }
+}

@@ -1,0 +1,11 @@
+import { badgeLabelRecipe, badgeRecipe, cn, type Tone } from "@quoin-ui/core";
+import type { ComponentProps } from "react";
+
+export function Badge({ tone, className, ...props }: ComponentProps<"span"> & { tone?: Tone }) {
+  return (
+    <span
+      className={cn(badgeRecipe({ tone }), badgeLabelRecipe({ tone }), "inline-flex w-fit self-auto whitespace-nowrap", className)}
+      {...props}
+    />
+  );
+}

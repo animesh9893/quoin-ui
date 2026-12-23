@@ -1,0 +1,4 @@
+/* Import after `@import "tailwindcss"`. Brings themes and tells Tailwind which classes are used. */
+@import "@quoin-ui/tokens/theme.css";
+@import "@quoin-ui/core/styles.css";
+@source "./dist/**/*.js";
