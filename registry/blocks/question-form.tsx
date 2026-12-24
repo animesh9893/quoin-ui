@@ -2,6 +2,7 @@
 
 import { Alert, Button, Field, Input, Select, Textarea } from "@animesh9893/quoin-react";
 import { useState } from "react";
+import { ActionBar } from "./action-bar";
 
 export interface OpenQuestion {
   id: string;
@@ -55,7 +56,7 @@ export function QuestionForm({ questions, submitLabel, onSubmit, onDraft }: Ques
   return (
     <form
       noValidate
-      className="flex flex-col gap-5"
+      className="@container flex flex-1 flex-col gap-5"
       onSubmit={async (event) => {
         event.preventDefault();
         const missing = questions.filter((q) => q.required && !answers[q.id]?.trim());
@@ -110,9 +111,11 @@ export function QuestionForm({ questions, submitLabel, onSubmit, onDraft }: Ques
         );
       })}
       {failure && <Alert tone="destructive">{failure}</Alert>}
-      <Button type="submit" loading={saving} className="self-start">
-        {submitLabel}
-      </Button>
+      <ActionBar className="@md:justify-start">
+        <Button type="submit" loading={saving}>
+          {submitLabel}
+        </Button>
+      </ActionBar>
     </form>
   );
 }

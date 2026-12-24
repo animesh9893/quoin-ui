@@ -7,7 +7,7 @@ import { useState, type ReactNode } from "react";
 export function PhoneFrame({ children }: { children: ReactNode }) {
   return (
     <div className="mx-auto w-[376px] max-w-full rounded-[2.5rem] bg-foreground/10 p-2 shadow-card">
-      <div className="@container flex h-[680px] flex-col overflow-hidden rounded-[2rem] bg-background">
+      <div className="@container flex h-[680px] flex-col max-md:h-[min(680px,calc(100svh-8rem))] overflow-hidden rounded-[2rem] bg-background">
         <div aria-hidden className="mx-auto mt-2 h-1.5 w-20 shrink-0 rounded-full bg-foreground/15" />
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</div>
       </div>
@@ -18,7 +18,7 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
 /** A desktop window. */
 export function BrowserFrame({ address, children }: { address?: string; children: ReactNode }) {
   return (
-    <div className="flex h-[680px] w-full flex-col overflow-hidden rounded-xl bg-background shadow-card">
+    <div className="flex h-[680px] w-full flex-col max-md:h-[min(680px,calc(100svh-8rem))] overflow-hidden rounded-xl bg-background shadow-card">
       <div aria-hidden className="flex h-9 shrink-0 items-center gap-1.5 border-b border-border bg-card px-3">
         <span className="size-2.5 rounded-full bg-foreground/15" />
         <span className="size-2.5 rounded-full bg-foreground/15" />
@@ -69,7 +69,7 @@ export function JourneyBoard({ title, goal, screens }: JourneyBoardProps) {
 
   return (
     <section aria-label={title} className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
         <div className="max-w-2xl">
           <Text as="h2" variant="title">{title}</Text>
           <Text variant="small" muted>{goal}</Text>

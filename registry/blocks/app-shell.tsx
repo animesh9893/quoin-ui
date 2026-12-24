@@ -96,7 +96,8 @@ export function AppShell({
           <div className="min-w-0 flex-1">{header}</div>
           {actions}
         </header>
-        <main className="flex-1 p-4 md:p-6">{children}</main>
+        {/* With an `ActionBar` inside, the content fills the height so the bar reaches the bottom of a phone. */}
+        <main className="@container flex-1 p-(--page-x) [--page-x:1rem] has-data-[slot=action-bar]:flex has-data-[slot=action-bar]:flex-col max-md:has-data-[slot=action-bar]:pb-0 md:[--page-x:1.5rem]">{children}</main>
       </div>
     </div>
   );

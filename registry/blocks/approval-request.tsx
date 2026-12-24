@@ -1,7 +1,8 @@
 "use client";
 
-import { Alert, Badge, Button, Card, Text } from "@animesh9893/quoin-react";
+import { Alert, Badge, Button, Text } from "@animesh9893/quoin-react";
 import { useState, type ReactNode } from "react";
+import { ActionBar } from "./action-bar";
 
 export type ApprovalDecision = "approve" | "deny";
 
@@ -51,44 +52,46 @@ export function ApprovalRequest({ requester, action, details, risk, expires, out
   };
 
   return (
-    <Card className="gap-4 p-5">
-      <div className="flex flex-col gap-1.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <Badge tone={risks[risk].tone}>{risks[risk].text}</Badge>
-          {expires && !outcome && <span className="text-xs tabular-nums text-muted-foreground">{expires}</span>}
-        </div>
-        <Text as="h2" variant="heading">{action}</Text>
-        <Text variant="small" muted>Asked by {requester}</Text>
-      </div>
-      <dl className="flex flex-col gap-2 rounded-lg bg-muted p-3 text-sm">
-        {details.map(({ label, value }) => (
-          <div key={label} className="flex flex-wrap gap-x-3">
-            <dt className="w-20 shrink-0 text-muted-foreground">{label}</dt>
-            <dd className="min-w-0 flex-1 break-words font-mono text-xs leading-5">{value}</dd>
+    <div className="@container flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col gap-4 @md:flex-none @md:rounded-xl @md:bg-card @md:p-5 @md:shadow-card">
+        <div className="flex flex-col gap-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Badge tone={risks[risk].tone}>{risks[risk].text}</Badge>
+            {expires && !outcome && <span className="text-xs tabular-nums text-muted-foreground">{expires}</span>}
           </div>
-        ))}
-      </dl>
-      {error && <Alert tone="destructive">{error}</Alert>}
-      {outcome ? (
-        <div role="status">
-          <Alert tone={outcomes[outcome].tone}>{outcomes[outcome].text}</Alert>
+          <Text as="h2" variant="heading">{action}</Text>
+          <Text variant="small" muted>Asked by {requester}</Text>
         </div>
-      ) : (
-        <div className="flex gap-2">
-          <Button variant="outline" className="flex-1" loading={busy === "deny"} disabled={!!busy} onClick={() => decide("deny")}>
-            Deny
-          </Button>
-          <Button
-            variant={risk === "deletes" ? "destructive" : "primary"}
-            className="flex-1"
-            loading={busy === "approve"}
-            disabled={!!busy}
-            onClick={() => decide("approve")}
-          >
-            Approve once
-          </Button>
-        </div>
-      )}
-    </Card>
+        <dl className="flex flex-col gap-2 rounded-lg bg-muted p-3 text-sm">
+          {details.map(({ label, value }) => (
+            <div key={label} className="flex flex-wrap gap-x-3">
+              <dt className="w-20 shrink-0 text-muted-foreground">{label}</dt>
+              <dd className="min-w-0 flex-1 break-words font-mono text-xs leading-5">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {error && <Alert tone="destructive">{error}</Alert>}
+        {outcome ? (
+          <div role="status">
+            <Alert tone={outcomes[outcome].tone}>{outcomes[outcome].text}</Alert>
+          </div>
+        ) : (
+          <ActionBar>
+            <Button variant="outline" className="@md:flex-1" loading={busy === "deny"} disabled={!!busy} onClick={() => decide("deny")}>
+              Deny
+            </Button>
+            <Button
+              variant={risk === "deletes" ? "destructive" : "primary"}
+              className="@md:flex-1"
+              loading={busy === "approve"}
+              disabled={!!busy}
+              onClick={() => decide("approve")}
+            >
+              Approve once
+            </Button>
+          </ActionBar>
+        )}
+      </div>
+    </div>
   );
 }

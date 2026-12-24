@@ -3,6 +3,7 @@
 import { Alert, Badge, Button, EmptyState, Text } from "@animesh9893/quoin-react";
 import { Timer } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { ActionBar } from "./action-bar";
 
 export interface LiveHandoffProps {
   /** What the person has to do, such as "Tick the “I'm not a robot” box". */
@@ -57,8 +58,8 @@ export function LiveHandoff({
   }
 
   return (
-    <div className="flex h-full flex-col gap-4">
-      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+    <div className="@container flex h-full flex-1 flex-col gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-b border-border pb-4">
         <div className="min-w-0 max-w-prose">
           <Text as="h2" variant="heading">{title}</Text>
           <Text variant="small" muted>{description}</Text>
@@ -72,7 +73,7 @@ export function LiveHandoff({
       {/* The signal ring says: what you do in here is real. */}
       <div className="min-h-64 flex-1 overflow-hidden rounded-xl bg-card outline-2 outline-signal *:size-full">{children}</div>
       {error && <Alert tone="warning">{error}</Alert>}
-      <div className="flex flex-wrap justify-end gap-2">
+      <ActionBar>
         <Button variant="ghost" onClick={onCancel}>Not now</Button>
         <Button
           loading={busy}
@@ -90,7 +91,7 @@ export function LiveHandoff({
         >
           {doneLabel}
         </Button>
-      </div>
+      </ActionBar>
     </div>
   );
 }

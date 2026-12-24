@@ -21,6 +21,15 @@ The Wireframes page of the showcase (https://animesh9893.github.io/quoin-ui/#wir
 | Records: students, orders, invoices | List, one record, edit | `app-shell`, `data-table`, `settings-form` |
 | Getting started, paying | Steps, finished | `onboarding`, `pricing`, `checkout`, `flow-frame` |
 
+## Several products, one system
+
+The Products page of the showcase (https://animesh9893.github.io/quoin-ui/#products) draws seven products this way.
+
+- **Same person runs them:** one console (`app-shell`), one sign-in, seven places: Home, Activity, Apps, Connections, Keys, History, Settings. A new service adds rows to those places, not a new sidebar.
+- **Different people use them:** keep the products separate. Share the theme, blocks, words and order of things.
+- **One of each:** approval, key form, activity list, health badge. If two products draw the same thing differently, one of them is wrong.
+- **Phones answer, desktops set up.** Approvals and alerts from every service arrive in one phone inbox.
+
 ## What to show, in order
 
 - **Overview:** problems and what they affect, how to fix each, then the numbers. Charts last. A screen full of equal-sized stat cards hides the one that matters.
@@ -48,7 +57,8 @@ The Wireframes page of the showcase (https://animesh9893.github.io/quoin-ui/#wir
 - **Navigation:** at most 7 places in a sidebar and 5 in phone tabs. Put the rest under Settings or inside the page they belong to.
 - **Nothing real by surprise:** a button that sends, spends or deletes says so ("Send application", not "Continue"). If something may already have been sent, never retry without asking.
 - **Show the working:** when software acts for someone, show what it did, what it used and what it left for them. Drafts can always be edited.
-- **Phones:** main actions at the bottom, one column, a list row opens a full screen rather than a dialog.
+- **Headings:** a line under each screen's heading, reaching both edges.
+- **Phones:** submit, approve and deny stay at the bottom of the screen at full width (`action-bar`), one column, a list row opens a full screen rather than a dialog.
 
 ## Drawing a journey
 

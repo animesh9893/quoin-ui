@@ -1,5 +1,6 @@
 import { Badge, Button, useToast } from "@animesh9893/quoin-react";
 import { useEffect, useState } from "react";
+import { ActionBar } from "registry/blocks/action-bar";
 import { ActivityTimeline } from "registry/blocks/activity-timeline";
 import { AttentionList } from "registry/blocks/attention-list";
 import { LogViewer, type LogLine } from "registry/blocks/log-viewer";
@@ -50,12 +51,7 @@ function Run({ go }: { go: (id: string) => void }) {
     <Screen
       title="Price import"
       back={() => go("overview")}
-      actions={
-        <>
-          <Badge tone={running ? "primary" : "destructive"}>{running ? "Running" : "Failed"}</Badge>
-          <Button size="sm" disabled={running} onClick={() => go("fixed")}>Fix and retry</Button>
-        </>
-      }
+      actions={<Badge tone={running ? "primary" : "destructive"}>{running ? "Running" : "Failed"}</Badge>}
     >
       <div className="grid gap-6 @3xl:grid-cols-[14rem_minmax(0,1fr)]">
         <ActivityTimeline
@@ -69,6 +65,9 @@ function Run({ go }: { go: (id: string) => void }) {
         />
         <LogViewer label="Run log" live={running} lines={script.slice(0, count).map((line, i) => ({ ...line, id: String(i), time: `09:40:0${i + 1}` }))} />
       </div>
+      <ActionBar>
+        <Button disabled={running} onClick={() => go("fixed")}>Fix and retry</Button>
+      </ActionBar>
     </Screen>
   );
 }
@@ -106,7 +105,9 @@ export const runScreens: ReadonlyArray<JourneyScreen> = [
             { label: "Waiting", value: "12", detail: "Oldest 8 s" },
           ]}
         />
-        <Button variant="outline" className="self-start" onClick={() => go("overview")}>Start over</Button>
+        <ActionBar className="@md:justify-start">
+          <Button variant="outline" onClick={() => go("overview")}>Start over</Button>
+        </ActionBar>
       </Screen>
     ),
   },

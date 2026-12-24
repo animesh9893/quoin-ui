@@ -1,13 +1,14 @@
 import { cn } from "@animesh9893/quoin-core";
 import { Button, Kbd, SlidingIndicator, Tooltip, useTheme } from "@animesh9893/quoin-react";
 import { themes, toCssColor } from "@animesh9893/quoin-tokens";
-import { Blocks, Component, Home, Moon, Palette, Route, Search, Sun, Table2, Video, Workflow } from "lucide-react";
+import { Blocks, Component, Home, LayoutGrid, Moon, Palette, Route, Search, Sun, Table2, Video, Workflow } from "lucide-react";
 import { useEffect, useState, type ReactElement, type ReactNode } from "react";
 import { CommandPalette } from "registry/blocks/command-palette";
 import { DemoGate } from "./demo-gate";
 import { BlocksPage } from "./pages/blocks";
 import { ComponentsPage } from "./pages/components";
 import { FlowsPage } from "./pages/flows";
+import { ProductsPage } from "./pages/products";
 import { StartPage } from "./pages/start";
 import { TablesPage } from "./pages/tables";
 import { ThemesPage } from "./pages/themes";
@@ -21,6 +22,7 @@ const pages: ReadonlyArray<{ id: string; label: string; icon: ReactNode; page: R
   { id: "tables", label: "Tables", icon: <Table2 />, page: <TablesPage /> },
   { id: "flows", label: "Flows", icon: <Workflow />, page: <FlowsPage /> },
   { id: "wireframes", label: "Wireframes", icon: <Route />, page: <DemoGate><WireframesPage /></DemoGate> },
+  { id: "products", label: "Products", icon: <LayoutGrid />, page: <DemoGate><ProductsPage /></DemoGate> },
   { id: "video", label: "Video", icon: <Video />, page: <VideoPage /> },
   { id: "themes", label: "Themes", icon: <Palette />, page: <ThemesPage /> },
 ];

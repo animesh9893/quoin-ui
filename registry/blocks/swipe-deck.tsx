@@ -4,6 +4,7 @@ import { cn } from "@animesh9893/quoin-core";
 import { Button, Card } from "@animesh9893/quoin-react";
 import { Undo2 } from "lucide-react";
 import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { ActionBar } from "./action-bar";
 
 export type SwipeChoice = "yes" | "no";
 
@@ -55,7 +56,7 @@ export function SwipeDeck<Item>({ items, getId, renderItem, labels, onDecide, on
     <div
       role="group"
       aria-label="Review one at a time"
-      className="flex flex-col gap-4"
+      className="@container flex flex-1 flex-col gap-4"
       onKeyDown={(event: KeyboardEvent) => {
         if ((event.target as HTMLElement).closest("input, textarea, select")) return;
         if (event.key === "ArrowRight") decide("yes");
@@ -102,19 +103,19 @@ export function SwipeDeck<Item>({ items, getId, renderItem, labels, onDecide, on
       ) : (
         empty
       )}
-      <div className="flex gap-2 pt-2">
+      <ActionBar className="@md:pt-2">
         {onUndo && (
-          <Button variant="ghost" size="icon" aria-label="Undo last choice" disabled={!previous} onClick={undo}>
+          <Button variant="ghost" size="icon" className="flex-none" aria-label="Undo last choice" disabled={!previous} onClick={undo}>
             <Undo2 />
           </Button>
         )}
-        <Button variant="outline" className="flex-1" disabled={!item} onClick={() => decide("no")}>
+        <Button variant="outline" className="@md:flex-1" disabled={!item} onClick={() => decide("no")}>
           {labels.no}
         </Button>
-        <Button className="flex-1" disabled={!item} onClick={() => decide("yes")}>
+        <Button className="@md:flex-1" disabled={!item} onClick={() => decide("yes")}>
           {labels.yes}
         </Button>
-      </div>
+      </ActionBar>
     </div>
   );
 }

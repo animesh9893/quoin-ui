@@ -1,13 +1,14 @@
 import { Alert, Badge, Button, EmptyState, useToast } from "@animesh9893/quoin-react";
 import { Check, Layers } from "lucide-react";
 import { useState } from "react";
+import { ActionBar } from "registry/blocks/action-bar";
 import { ActivityTimeline } from "registry/blocks/activity-timeline";
 import { LiveHandoff } from "registry/blocks/live-handoff";
 import { QuestionForm } from "registry/blocks/question-form";
 import { SwipeDeck } from "registry/blocks/swipe-deck";
 import { VideoSteps } from "registry/blocks/video-steps";
 import type { JourneyScreen } from "registry/blocks/wireframe";
-import { media, Screen, wait } from "./parts";
+import { media, page, Screen, wait } from "./parts";
 
 const jobs = [
   { id: "a", role: "Product designer", company: "Northwind Studio", place: "Lisbon or remote", pay: "€52,000 to €61,000", fits: ["Led a booking app redesign", "6 years with design systems"], gap: "Asks for motion design, which isn't in your profile" },
@@ -27,7 +28,7 @@ export const runSteps = [
 function Review({ go }: { go: (id: string) => void }) {
   return (
     <Screen title="Jobs for you">
-      <div className="mx-auto w-full max-w-md">
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
         <SwipeDeck
           items={jobs}
           getId={(job) => job.id}
@@ -70,9 +71,10 @@ function Recording({ go }: { go: (id: string) => void }) {
   return (
     <Screen title="Product designer, Northwind Studio" back={() => go("questions")} actions={<Badge tone="warning">Not sent yet</Badge>}>
       <VideoSteps {...media} title="Recording of the application being filled in" steps={runSteps} stepsLabel="What happened" downloadHref={media.src} />
-      <Alert title="Check it, then send" actions={<Button size="sm" onClick={() => go("handoff")}>Send application</Button>}>
-        Nothing goes to Northwind Studio until you send it.
-      </Alert>
+      <Alert title="Check it, then send">Nothing goes to Northwind Studio until you send it.</Alert>
+      <ActionBar>
+        <Button onClick={() => go("handoff")}>Send application</Button>
+      </ActionBar>
     </Screen>
   );
 }
@@ -81,7 +83,7 @@ function Handoff({ go }: { go: (id: string) => void }) {
   const [expiresAt] = useState(() => Date.now() + 9 * 60_000);
   const [ticked, setTicked] = useState(false);
   return (
-    <div className="flex flex-1 flex-col p-4 @2xl:p-8">
+    <div className={page}>
       <LiveHandoff
         title="Tick the box to prove you're human"
         description="The site asked for a person. Do that one step here and we'll finish the rest."
@@ -140,9 +142,11 @@ function Track() {
           { id: "5", title: "Interview", state: "next" },
         ]}
       />
-      <Button variant="outline" className="mt-auto" onClick={() => toast.show({ title: "We'll remind you on Monday", tone: "success" })}>
-        Remind me in a week
-      </Button>
+      <ActionBar>
+        <Button variant="outline" onClick={() => toast.show({ title: "We'll remind you on Monday", tone: "success" })}>
+          Remind me in a week
+        </Button>
+      </ActionBar>
     </Screen>
   );
 }

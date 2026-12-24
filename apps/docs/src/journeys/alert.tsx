@@ -1,5 +1,6 @@
 import { Badge, Button, Text, useToast } from "@animesh9893/quoin-react";
 import { useState } from "react";
+import { ActionBar } from "registry/blocks/action-bar";
 import { ApprovalRequest, type ApprovalRequestProps } from "registry/blocks/approval-request";
 import { InboxList } from "registry/blocks/inbox-list";
 import type { JourneyScreen } from "registry/blocks/wireframe";
@@ -60,10 +61,10 @@ function Item({ go }: { go: (id: string) => void }) {
           <Button variant="ghost" size="sm" onClick={() => toast.show({ title: "We'll rank these lower" })}>Not important</Button>
         </div>
       </div>
-      <div className="mt-auto flex flex-col gap-2">
+      <ActionBar className="flex-col *:flex-none">
         <Button onClick={() => go("approve")}>See the suggested fix</Button>
         <Button variant="outline" onClick={() => toast.show({ title: "Back in an hour" })}>Remind me in an hour</Button>
-      </div>
+      </ActionBar>
     </Screen>
   );
 }
@@ -88,7 +89,11 @@ function Approve({ go }: { go: (id: string) => void }) {
           { label: "Frees", value: "about 40 GB" },
         ]}
       />
-      {outcome && <Button variant="outline" onClick={() => go("inbox")}>Back to inbox</Button>}
+      {outcome && (
+        <ActionBar>
+          <Button variant="outline" onClick={() => go("inbox")}>Back to inbox</Button>
+        </ActionBar>
+      )}
     </Screen>
   );
 }
