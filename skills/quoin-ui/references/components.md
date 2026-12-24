@@ -13,7 +13,7 @@ Everything is imported from `@animesh9893/quoin-react`. Icons in examples are fr
 
 ## Contents
 
-[Actions](#actions) · [Forms](#forms) · [Overlays](#overlays) · [Feedback](#feedback) · [Navigation](#navigation) · [Content](#content) · [Theme](#theme)
+[Actions](#actions) · [Forms](#forms) · [Overlays](#overlays) · [Feedback](#feedback) · [Navigation](#navigation) · [Content](#content) · [Video](#video) · [Theme](#theme)
 
 ## Actions
 
@@ -311,6 +311,54 @@ export function Team() {
   );
 }
 ```
+
+## Video
+
+Use `VideoPlayer` for anything with controls. For the list beside it (transcript, chapters, recorded steps) add the `video-steps` block, and `video-library` to choose between videos.
+
+| Prop | |
+|---|---|
+| `title` | Required. Names the player for screen readers |
+| `src` | A URL, or `{ src, label }[]` for a quality menu. Leave out while the video is being made, and pass `pending` (what to say meanwhile) |
+| `poster`, `aspectRatio` | Set both, so nothing jumps. The ratio is a number: `16 / 9` (default), `9 / 16`, `1280 / 900` |
+| `captions`, `defaultCaptions` | `{ src, srcLang, label }[]` of WebVTT files, and the `srcLang` to start with |
+| `chapters` | `{ time, label }[]`, marked in the seek bar |
+| `startAt`, `onTimeChange(seconds, duration)`, `onEnded` | Resume and save progress. `onTimeChange` fires four times a second, so save every few seconds, not each time |
+| `endAction` | Beside Replay at the end, such as a "Next lesson" link |
+| `live` | No seeking or speed |
+| `downloadHref` | Adds Download to the settings menu |
+| `ref` | The `<video>` element. Set `ref.current.currentTime` to jump |
+
+Built in: play, 10 seconds back and forward, seek with a time preview, volume, speed, quality, captions, picture-in-picture, fullscreen, keys, loading, error with retry, replay. Don't add your own.
+
+```tsx
+import { ButtonLink, VideoPlayer } from "@animesh9893/quoin-react";
+
+export function Lesson({ seconds, onProgress }: { seconds: number; onProgress: (seconds: number) => void }) {
+  return (
+    <VideoPlayer
+      title="Lesson 2: Filling in a long application"
+      src={[
+        { label: "1080p", src: "/lesson-2-1080.mp4" },
+        { label: "480p", src: "/lesson-2-480.mp4" },
+      ]}
+      poster="/lesson-2.webp"
+      captions={[{ srcLang: "en", label: "English", src: "/lesson-2.en.vtt" }]}
+      startAt={seconds}
+      onTimeChange={onProgress}
+      endAction={<ButtonLink href="/lessons/3">Next lesson</ButtonLink>}
+    />
+  );
+}
+```
+
+- **When `src` changes to a different video,** pass `key={video.id}` so position, quality and captions start fresh.
+- **Files:** H.264 MP4 plays everywhere. The server must answer range requests, or seeking fails.
+- **Captions from another domain** need `crossOrigin="anonymous"` and CORS headers.
+- **HLS (`.m3u8`)** works by itself in Safari. For other browsers attach `hls.js` to `ref`, loaded only on that page.
+- **Several videos on a page:** pass `preload="none"` with a `poster`.
+- **Silent decorative loops** are a plain `<video muted loop playsInline autoPlay>`. Leave them out for people who prefer reduced motion.
+- `formatVideoTime()` formats seconds: `formatVideoTime(75)` gives `1:15`.
 
 ## Theme
 

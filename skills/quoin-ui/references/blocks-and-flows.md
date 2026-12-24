@@ -21,7 +21,20 @@ The CLI may add a `@custom-variant dark` line and an `@theme inline` block to th
 | `settings-form` | A settings page to adapt | `initial`, `timezones`, `onSave` |
 | `onboarding` | Workspace setup in steps | `onComplete`, `onOpenWorkspace` |
 | `checkout` | Contact, delivery, payment | `lines`, `countries`, `deliveryOptions`, `currency`, `payment`, `onPlaceOrder` |
+| `swipe-deck` | Decide on one thing at a time, by button, swipe or arrow key | `items`, `getId`, `renderItem`, `labels: { yes, no }`, `onDecide`, `onUndo`, `empty` |
+| `question-form` | Questions only a person can answer, with optional drafts | `questions: { id, label, kind, options?, required?, reason?, canDraft? }[]`, `submitLabel`, `onSubmit`, `onDraft` |
+| `live-handoff` | A person takes over a live session for a moment | `title`, `description`, `expiresAt`, children (the session), `onDone`, `onCancel`, `onRestart` |
+| `activity-timeline` | Where something stands | `label`, `events: { id, title, detail?, time?, state? }[]` |
+| `inbox-list` | Messages, alerts and requests by urgency | `sections: { label, items }[]`, `onOpen`, `heldBack` |
+| `approval-request` | A yes or no before something runs | `requester`, `action`, `details`, `risk`: `reads`, `changes`, `deletes`. `expires`, `outcome`, `onDecide` |
+| `attention-list` | Problems, at the top of a dashboard | `items: { id, title, detail, severity, action }[]`, `allClear` |
+| `log-viewer` | A run's log, following live | `label`, `lines: { id, time, level, text }[]`, `live` |
+| `video-steps` | A video with a transcript, chapters or recorded steps | All `VideoPlayer` props, `steps: { id, time, label, detail?, tone? }[]`, `stepsLabel` |
+| `video-library` | Choosing a video | `title`, `videos: { id, title, href, duration, watched?, poster?, detail? }[]`, `onOpen` |
+| `wireframe` | Drawing a journey before building it: `JourneyBoard`, `PhoneFrame`, `BrowserFrame` | `title`, `goal`, `screens` |
 | `flow-frame` | The frame for your own flows | `flow`, `title`, `description`, `submitLabel`, `complete`, children |
+
+For which of these to combine for a product, see [journeys.md](journeys.md).
 
 `checkout` never handles card numbers. Pass your payment provider's hosted fields (such as Stripe Elements) as `payment`.
 

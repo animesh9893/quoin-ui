@@ -53,6 +53,9 @@ Add the registry to the site's `components.json`:
 npx shadcn@latest add @quoin/data-table @quoin/onboarding
 ```
 
+The Wireframes page in the showcase walks through whole user journeys made of these blocks: reviewing and sending,
+handling an alert, fixing a failed run, watching a video. Use them as the starting point for a new product or a revamp.
+
 Every component is available the same way (`@quoin/button`) if a site needs to take one over.
 
 ### Let Claude build with it

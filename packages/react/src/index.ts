@@ -32,4 +32,5 @@ export * from "./ui/tabs";
 export * from "./ui/text";
 export * from "./ui/toast";
 export * from "./ui/tooltip";
+export * from "./ui/video-player";
 export * from "./theme-provider";

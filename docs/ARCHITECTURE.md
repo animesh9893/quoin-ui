@@ -75,6 +75,12 @@ Shadows and springs live in `tokens/src/material.ts`. They are web only; native 
 2. Add `react/src/ui/<name>.tsx`, export it from `index.ts`, and test its behaviour.
 3. Show it in `apps/docs`. The registry entry is created for you.
 
+## Adding a screen
+
+Screens that several products need (`inbox-list`, `approval-request`) are blocks. Give them data through props, size them with
+container queries (`@md:`, not `md:`) so they work in a phone frame and a side panel, and include the empty, busy and failed states.
+Show each one in a journey on the Wireframes page with `JourneyBoard`, and add it to the skill's `journeys.md`.
+
 ## Adding something big
 
 Large features get their own package, so sites that don't use them pay nothing. Each has the same shape:

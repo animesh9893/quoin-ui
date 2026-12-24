@@ -1,6 +1,6 @@
 ---
 name: quoin-ui
-description: Build or restyle interfaces with Quoin UI, the user's own React and Tailwind v4 design system (npm @animesh9893/quoin-react, shadcn registry @quoin, React Native @animesh9893/quoin-native). Use when a project has a @animesh9893/quoin-* dependency or a @quoin registry, when asked to add, set up or theme Quoin UI or "my design system", and when building pages, forms, tables, dialogs, dashboards, sign-in, pricing, onboarding or checkout in such a project. Not for projects on another UI library unless the user asks to switch.
+description: Build or restyle interfaces with Quoin UI, the user's own React and Tailwind v4 design system (npm @animesh9893/quoin-react, shadcn registry @quoin, React Native @animesh9893/quoin-native). Use when a project has a @animesh9893/quoin-* dependency or a @quoin registry, when asked to add, set up or theme Quoin UI or "my design system", and when building pages, forms, tables, dialogs, dashboards, sign-in, pricing, onboarding, checkout, video players, inboxes, approvals, logs or review screens in such a project, or when planning wireframes, user journeys or a UI revamp for one. Not for projects on another UI library unless the user asks to switch.
 ---
 
 # Quoin UI
@@ -15,6 +15,7 @@ Read the reference you need before writing code. Don't guess props: several diff
 
 - [references/components.md](references/components.md): every component, with props and examples
 - [references/blocks-and-flows.md](references/blocks-and-flows.md): registry items and the multi-step flow engine
+- [references/journeys.md](references/journeys.md): planning or revamping a product: which screens, what each shows, and in what order
 - [references/react-native.md](references/react-native.md): Expo and React Native
 
 If the installed version differs from these notes, trust the types in `node_modules/@animesh9893/quoin-react/dist`.

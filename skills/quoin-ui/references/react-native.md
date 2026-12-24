@@ -47,4 +47,8 @@ What differs from the web:
 
 There are no dialogs, menus, selects or toasts yet. Use the platform's own (`Alert.alert`, a native sheet) and style with theme classes such as `bg-card` and `text-muted-foreground`.
 
+For video use `expo-video` with its native controls, which already cover fullscreen, captions and picture-in-picture. `VideoPlayer` is web only.
+
+The blocks are web only too. The order of content on each screen in [journeys.md](journeys.md) still applies: rebuild it from the native components.
+
 `useFlow` from `@animesh9893/quoin-core/react` is the same engine as on the web, so one flow definition can serve both.

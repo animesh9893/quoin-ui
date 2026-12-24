@@ -10,7 +10,8 @@ const cases = [
   ["Badge + Card", `export { Badge, Card } from "@animesh9893/quoin-react"`, 11],
   ["Dialog", `export { Dialog, DialogContent } from "@animesh9893/quoin-react"`, 40],
   ["useFlow", `export { useFlow } from "@animesh9893/quoin-core/react"`, 2],
-  ["Everything", `export * from "@animesh9893/quoin-react"`, 155],
+  ["VideoPlayer", `export { VideoPlayer } from "@animesh9893/quoin-react"`, 20],
+  ["Everything", `export * from "@animesh9893/quoin-react"`, 157],
 ];
 
 let failed = false;
