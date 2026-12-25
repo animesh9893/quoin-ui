@@ -14,13 +14,14 @@ The CLI may add a `@custom-variant dark` line and an `@theme inline` block to th
 |---|---|---|
 | `app-shell` | Sidebar layout for a signed-in app | `brand`, `nav: { id, label, href, icon, badge? }[]`, `activeId`, `onNavigate`, `header`, `actions`, `sidebarFooter` |
 | `data-table` | Any list with more than a few rows. See [Data table](#data-table) | `label`, `data`, `columns`, `getRowId`, `pageSize`, `selectionActions`, `server` |
-| `stat-grid` | Key figures | `stats: { label, value, change?: { text, direction }, detail? }[]` |
+| `stat-grid` | Key figures | `stats: { label, value, change?: { text, direction }, detail?, tone? }[]`, `size`: `compact` |
+| `tab-bar` | A phone app's bottom navigation | `items: { id, label, href, icon, count? }[]`, `activeId`, `onNavigate` |
 | `command-palette` | Ctrl+K menu | `open`, `onOpenChange`, `groups: { label, items }[]` |
 | `sign-in` | Sign-in form | `onSubmit` (throw to show a message), `forgotPasswordHref`, `providers`, `footer` |
 | `pricing` | Plans with a monthly or yearly switch | `title`, `plans`, `currency`, `locale`, `onSelect` |
 | `settings-form` | A settings page to adapt | `initial`, `timezones`, `onSave` |
 | `onboarding` | Workspace setup in steps | `onComplete`, `onOpenWorkspace` |
-| `checkout` | Contact, delivery, payment | `lines`, `countries`, `deliveryOptions`, `currency`, `payment`, `onPlaceOrder` |
+| `checkout` | Contact, delivery, payment | `lines`, `countries`, `deliveryOptions`, `currency`, `payment`, `reassurance?`, `onPlaceOrder` |
 | `action-bar` | Submit, approve and deny buttons: full width at the bottom of a phone, after the content on wider screens | children (the buttons), `className`. Put it last in a `flex flex-1 flex-col` column inside a `@container`, and set `--page-x` to the page's side padding |
 | `swipe-deck` | Decide on one thing at a time, by button, swipe or arrow key | `items`, `getId`, `renderItem`, `labels: { yes, no }`, `onDecide`, `onUndo`, `empty` |
 | `question-form` | Questions only a person can answer, with optional drafts | `questions: { id, label, kind, options?, required?, reason?, canDraft? }[]`, `submitLabel`, `onSubmit`, `onDraft` |

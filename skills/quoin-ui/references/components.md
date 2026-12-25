@@ -56,7 +56,7 @@ export function Actions({ saving }: { saving: boolean }) {
 | `Select` | `options: { value, label, disabled? }[]`, `value`, `defaultValue`, `onValueChange`, `placeholder`, `name`, `required`, `size` |
 | `Combobox` | Like `Select`, with type-to-filter: `options`, `value`, `onValueChange` (may give `null`), `placeholder`, `emptyMessage` |
 | `Checkbox`, `Switch` | `checked`, `defaultChecked`, `onCheckedChange`, `name`. Checkbox also has `indeterminate` |
-| `RadioGroup` | `label`, `options: { value, label, description?, disabled? }[]`, `value`, `defaultValue`, `onValueChange`, `appearance`: `plain` or `card` |
+| `RadioGroup` | `label`, `options: { value, label, description?, disabled? }[]`, `value`, `defaultValue`, `onValueChange`, `appearance`: `plain` or `card`. An option can have an `icon` |
 | `Slider` | `label`, `value`, `onValueChange`, `min`, `max`, `step`, `formatValue` |
 
 `RadioGroup`, `Slider` and `SegmentedControl` take their own `label` and don't go inside a `Field`. `Slider` shows it; the other two only announce it to screen readers, so add a visible `<Text variant="label">` above when the choices don't explain themselves.
@@ -208,7 +208,8 @@ export function ProjectActions({ onDelete, onCopy }: { onDelete: () => Promise<v
 | `useToast()` | `show({ title, description?, tone?, action?: { label, onClick }, duration? })`, `close(id)`. Tones: `neutral`, `success`, `warning`, `destructive` |
 | `ToastProvider` | Once, near the root |
 | `Alert` | `tone`: `neutral`, `primary`, `success`, `warning`, `destructive`. `title`, `icon`, `actions`, children |
-| `Badge` | `tone`, same list |
+| `Badge` | `tone`, same list. `dot` adds a leading dot for a live state |
+| `BarChart` | `label`, `data: { label, value: number \| number[], highlight? }[]`, `series: { label, tone? }[]` for stacked bars, `format`, `height`, `empty` |
 | `Progress` | `value` (0–100, or `null` if unknown), `label`, `showLabel` |
 | `Spinner` | `label`, only when nothing nearby says it's loading |
 | `Skeleton` | Size it with `className` to match the content it stands in for |
@@ -278,6 +279,14 @@ export function ProjectPage() {
 ```
 
 ## Content
+
+| Component | Props |
+|---|---|
+| `PageHeader` | `title` (the page's `h1`), `description`, `actions` |
+| `Section` | Same props: a titled part of a page with no box |
+| `Panel` | A card with a title row: `title`, `actions`, `flush` for a table or list |
+| `DescriptionList` | `items: { label, value }[]`, for the facts about one record |
+| `CopyButton` | `value`, `label`, plus button props |
 
 | Component | Props |
 |---|---|

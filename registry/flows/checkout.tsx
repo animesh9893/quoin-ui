@@ -11,6 +11,11 @@ export interface CheckoutData {
   email: string;
   name: string;
   address: string;
+  /** Apartment, suite or floor. Optional. */
+  unit: string;
+  city: string;
+  /** Optional, because not every country has one. */
+  postcode: string;
   country: string | null;
   delivery: string;
 }
@@ -32,6 +37,8 @@ export interface CheckoutProps {
    * Do not build card inputs yourself: hosted fields keep card data off your servers.
    */
   payment: ReactNode;
+  /** Why it is safe to buy, such as your returns and warranty terms. Shown under the total. */
+  reassurance?: ReactNode;
   /** Confirm the payment and create the order. Throw to show the reason and let the buyer retry. */
   onPlaceOrder: (data: CheckoutData, total: number) => Promise<void>;
 }
@@ -50,6 +57,7 @@ const steps: ReadonlyArray<FlowStep<CheckoutData>> = [
     validate: (d) => ({
       name: d.name.trim() ? undefined : "Enter the recipient's name",
       address: d.address.trim() ? undefined : "Enter a street address",
+      city: d.city.trim() ? undefined : "Enter a town or city",
       country: d.country ? undefined : "Choose a country",
     }),
   },
@@ -62,14 +70,14 @@ const titles: Record<string, string> = {
   payment: "How would you like to pay?",
 };
 
-export function Checkout({ lines, countries, deliveryOptions, currency, payment, onPlaceOrder }: CheckoutProps) {
+export function Checkout({ lines, countries, deliveryOptions, currency, payment, reassurance, onPlaceOrder }: CheckoutProps) {
   const money = new Intl.NumberFormat(undefined, { style: "currency", currency });
   const subtotal = lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
   const deliveryFor = (id: string) => deliveryOptions.find((o) => o.id === id) ?? deliveryOptions[0];
 
   const flow = useFlow<CheckoutData>({
     steps,
-    initialData: { email: "", name: "", address: "", country: null, delivery: deliveryOptions[0].id },
+    initialData: { email: "", name: "", address: "", unit: "", city: "", postcode: "", country: null, delivery: deliveryOptions[0].id },
     onComplete: (data) => onPlaceOrder(data, subtotal + deliveryFor(data.delivery).price),
   });
   const { data, errors, setData, stepId } = flow;
@@ -98,17 +106,29 @@ export function Checkout({ lines, countries, deliveryOptions, currency, payment,
             </Field>
             <Field label="Address" error={errors.address}>
               <Input
-                autoComplete="street-address"
+                autoComplete="address-line1"
                 value={data.address}
                 onChange={(e) => setData({ address: e.target.value })}
               />
             </Field>
+            <Field label="Apartment, suite or floor (optional)">
+              <Input autoComplete="address-line2" value={data.unit} onChange={(e) => setData({ unit: e.target.value })} />
+            </Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Town or city" error={errors.city}>
+                <Input autoComplete="address-level2" value={data.city} onChange={(e) => setData({ city: e.target.value })} />
+              </Field>
+              <Field label="Postal code (optional)">
+                <Input autoComplete="postal-code" value={data.postcode} onChange={(e) => setData({ postcode: e.target.value })} />
+              </Field>
+            </div>
             <Field label="Country" error={errors.country}>
               <Combobox options={countries} value={data.country} onValueChange={(country) => setData({ country })} />
             </Field>
             <RadioGroup
               label="Delivery speed"
               appearance="card"
+              className="sm:flex-row sm:*:flex-1"
               value={data.delivery}
               onValueChange={(id) => setData({ delivery: id })}
               options={deliveryOptions.map((o) => ({
@@ -143,6 +163,7 @@ export function Checkout({ lines, countries, deliveryOptions, currency, payment,
           <span>Total</span>
           <span className="tabular-nums">{money.format(total)}</span>
         </div>
+        {reassurance && <div className="border-t border-border pt-3 text-muted-foreground">{reassurance}</div>}
       </Card>
     </div>
   );

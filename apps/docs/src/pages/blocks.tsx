@@ -1,5 +1,5 @@
 import { Badge, Button, useToast } from "@animesh9893/quoin-react";
-import { FileText, Home, Users } from "lucide-react";
+import { Bell, FileText, Home, Users } from "lucide-react";
 import { useState } from "react";
 import { AppShell } from "registry/blocks/app-shell";
 import { DataTable, dataTableColumns } from "registry/blocks/data-table";
@@ -7,6 +7,7 @@ import { Pricing } from "registry/blocks/pricing";
 import { SettingsForm } from "registry/blocks/settings-form";
 import { SignIn } from "registry/blocks/sign-in";
 import { StatGrid } from "registry/blocks/stat-grid";
+import { TabBar } from "registry/blocks/tab-bar";
 import { invoices as allInvoices, type Invoice } from "../data";
 import { PageHeader, Showcase } from "../parts";
 
@@ -82,6 +83,28 @@ export function BlocksPage() {
             { label: "Active customers", value: "1,204", change: { text: "No change", direction: "same" } },
           ]}
         />
+      </Showcase>
+
+      <Showcase title="Compact stats and tab bar" description="A slim strip of figures, and a phone's bottom navigation." item="tab-bar">
+        <div className="mx-auto flex w-full max-w-sm flex-col gap-4">
+          <StatGrid
+            size="compact"
+            stats={[
+              { label: "Run today", value: "1,284" },
+              { label: "Failed", value: "3", tone: "destructive" },
+              { label: "Queued", value: "17" },
+            ]}
+          />
+          <TabBar
+            activeId="home"
+            onNavigate={() => {}}
+            items={[
+              { id: "home", label: "Home", href: "#", icon: <Home /> },
+              { id: "people", label: "People", href: "#", icon: <Users /> },
+              { id: "alerts", label: "Alerts", href: "#", icon: <Bell />, count: 3 },
+            ]}
+          />
+        </div>
       </Showcase>
 
       <Showcase title="App shell" description="The sidebar becomes a sheet on small screens." item="app-shell">

@@ -23,8 +23,9 @@ export function Stepper({ steps, current, onStepSelect, className }: StepperProp
             </span>
             <span
               className={cn(
-                "truncate text-sm max-sm:sr-only",
-                state === "current" ? "font-medium" : "text-muted-foreground",
+                "truncate text-sm",
+                // A phone has room for one name: the step you are on.
+                state === "current" ? "font-medium" : "text-muted-foreground max-sm:sr-only",
               )}
             >
               {step.label}

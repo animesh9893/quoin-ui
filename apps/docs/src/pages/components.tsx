@@ -3,12 +3,15 @@ import {
   Alert,
   Avatar,
   Badge,
+  BarChart,
   Breadcrumbs,
   Button,
   ButtonLink,
   Checkbox,
   Combobox,
   ConfirmDialog,
+  CopyButton,
+  DescriptionList,
   Dialog,
   DialogClose,
   DialogContent,
@@ -24,11 +27,13 @@ import {
   MenuSeparator,
   MenuTrigger,
   Pagination,
+  Panel,
   Popover,
   PopoverContent,
   PopoverTrigger,
   Progress,
   RadioGroup,
+  Section,
   SegmentedControl,
   Select,
   Skeleton,
@@ -295,6 +300,17 @@ function UploadProgress() {
   );
 }
 
+const hours = Array.from({ length: 24 }, (_, hour) => ({
+  label: `${String(hour).padStart(2, "0")}:00`,
+  value: [18, 14, 12, 9, 11, 16, 27, 38, 46, 52, 49, 55, 61, 66, 70, 63, 57, 50, 42, 36, 31, 29, 27, 33][hour]!,
+  highlight: hour === 23,
+}));
+
+const week = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((label, day) => ({
+  label,
+  value: [[42, 2], [51, 1], [47, 6], [58, 0], [63, 3], [22, 1], [18, 0]][day]!,
+}));
+
 export function ComponentsPage() {
   return (
     <>
@@ -351,6 +367,37 @@ export function ComponentsPage() {
         </Specimen>
         <Specimen title="Alerts" item="alert" className="lg:col-span-3">
           <Status />
+        </Specimen>
+        <Specimen title="Bar chart" item="bar-chart" className="lg:col-span-6">
+          <div className="grid gap-8 md:grid-cols-2">
+            <BarChart label="Runs per hour" data={hours} />
+            <BarChart
+              label="Runs per day"
+              data={week}
+              series={[{ label: "Succeeded", tone: "success" }, { label: "Failed", tone: "destructive" }]}
+            />
+          </div>
+        </Specimen>
+        <Specimen title="Page parts" item="page-header" className="lg:col-span-6">
+          <div className="flex flex-col gap-6">
+            <Section
+              title="Nightly export"
+              description="Runs at 02:00 UTC"
+              actions={<CopyButton value="job_8Fq2" label="Copy ID" />}
+            >
+              <DescriptionList
+                items={[
+                  { label: "Status", value: <Badge tone="primary" dot>Running</Badge> },
+                  { label: "Owner", value: "Ada Lovelace" },
+                  { label: "Last run", value: "2 minutes ago" },
+                  { label: "Median duration", value: "3.4 s" },
+                ]}
+              />
+            </Section>
+            <Panel title="Notes" actions={<Button size="sm" variant="outline">Add note</Button>}>
+              <Text variant="small" muted>The storage key was renewed on Monday.</Text>
+            </Panel>
+          </div>
         </Specimen>
         <Specimen title="Accordion" item="accordion" className="lg:col-span-3">
           <Accordion

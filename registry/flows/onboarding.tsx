@@ -2,7 +2,7 @@
 
 import { useFlow } from "@animesh9893/quoin-core/react";
 import { Button, EmptyState, Field, Input, RadioGroup, Textarea } from "@animesh9893/quoin-react";
-import { PartyPopper } from "lucide-react";
+import { PartyPopper, User, Users } from "lucide-react";
 import { FlowFrame } from "./flow-frame";
 import { onboardingInitial, onboardingSteps, type OnboardingData } from "./onboarding-definition";
 
@@ -40,7 +40,7 @@ export function Onboarding({ onComplete, onOpenWorkspace }: OnboardingProps) {
       {stepId === "workspace" && (
         <>
           <Field label="Workspace name" error={errors.workspace}>
-            <Input value={data.workspace} onChange={(e) => setData({ workspace: e.target.value })} />
+            <Input placeholder="Acme Studio" autoComplete="organization" value={data.workspace} onChange={(e) => setData({ workspace: e.target.value })} />
           </Field>
           <RadioGroup
             label="Who is it for?"
@@ -48,8 +48,8 @@ export function Onboarding({ onComplete, onOpenWorkspace }: OnboardingProps) {
             value={data.use}
             onValueChange={(use) => setData({ use })}
             options={[
-              { value: "team", label: "My team", description: "Share work and assign tasks" },
-              { value: "personal", label: "Just me", description: "Private until you invite someone" },
+              { value: "team", label: "My team", description: "Share work and assign tasks", icon: <Users /> },
+              { value: "personal", label: "Just me", description: "Private until you invite someone", icon: <User /> },
             ]}
           />
         </>

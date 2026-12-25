@@ -10,6 +10,8 @@ export interface RadioOption<Value extends string> {
   value: Value;
   label: ReactNode;
   description?: ReactNode;
+  /** A picture of the choice, for options worth telling apart at a glance. */
+  icon?: ReactNode;
   disabled?: boolean;
 }
 
@@ -73,6 +75,11 @@ export function RadioGroup<Value extends string>({
               className="size-2 rounded-full bg-signal-foreground transition-[scale] duration-400 ease-spring data-unchecked:scale-0"
             />
           </Radio.Root>
+          {option.icon && (
+            <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground [&_svg]:size-4.5">
+              {option.icon}
+            </span>
+          )}
           <span className="flex flex-col gap-0.5">
             <span id={`${id}-${option.value}`} className="text-sm font-medium">
               {option.label}

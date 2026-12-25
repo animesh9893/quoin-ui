@@ -4,6 +4,7 @@ import { cn } from "@animesh9893/quoin-core";
 import type { UseFlow } from "@animesh9893/quoin-core/react";
 import { Alert, Button, Stepper, Text } from "@animesh9893/quoin-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ActionBar } from "../blocks/action-bar";
 
 export interface FlowFrameProps<Data> {
   flow: UseFlow<Data>;
@@ -44,7 +45,7 @@ export function FlowFrame<Data>({ flow, title, description, submitLabel, complet
   return (
     <form
       noValidate
-      className="flex flex-col gap-6"
+      className="@container flex flex-1 flex-col gap-6"
       onSubmit={(event) => {
         event.preventDefault();
         void flow.next();
@@ -61,18 +62,17 @@ export function FlowFrame<Data>({ flow, title, description, submitLabel, complet
         <div className="flex flex-col gap-4">{children}</div>
       </div>
       {flow.submitError && <Alert tone="destructive">{flow.submitError}</Alert>}
-      <div className="flex justify-between gap-2">
-        {flow.isFirst ? (
-          <span />
-        ) : (
-          <Button variant="ghost" onClick={flow.back} disabled={flow.status === "submitting"}>
+      {/* On a phone the buttons stay at the bottom at full width. */}
+      <ActionBar className="@md:justify-between">
+        {!flow.isFirst && (
+          <Button variant="ghost" className="flex-none" onClick={flow.back} disabled={flow.status === "submitting"}>
             Back
           </Button>
         )}
-        <Button type="submit" loading={busy}>
+        <Button type="submit" loading={busy} className="@md:ml-auto">
           {flow.isLast ? submitLabel : "Continue"}
         </Button>
-      </div>
+      </ActionBar>
     </form>
   );
 }

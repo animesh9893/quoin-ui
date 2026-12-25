@@ -58,7 +58,8 @@ export function SwipeDeck<Item>({ items, getId, renderItem, labels, onDecide, on
       aria-label="Review one at a time"
       className="@container flex flex-1 flex-col gap-4"
       onKeyDown={(event: KeyboardEvent) => {
-        if ((event.target as HTMLElement).closest("input, textarea, select")) return;
+        // A held key would decide a whole pile at once.
+        if (event.repeat || (event.target as HTMLElement).closest("input, textarea, select")) return;
         if (event.key === "ArrowRight") decide("yes");
         else if (event.key === "ArrowLeft") decide("no");
       }}

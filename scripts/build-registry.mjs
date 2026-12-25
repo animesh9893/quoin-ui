@@ -35,7 +35,8 @@ function parseImports(source) {
 function item(dir, file, type, fileType) {
   const name = basename(file).replace(/\.tsx?$/, "");
   const path = `${dir}/${file}`;
-  const content = readFileSync(join(root, path), "utf8");
+  // Installed files land side by side, so a flow's import of a block becomes a sibling import.
+  const content = readFileSync(join(root, path), "utf8").replaceAll('from "../blocks/', 'from "./');
   const { local, packages } = parseImports(content);
   return {
     $schema: SCHEMA,

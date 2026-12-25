@@ -17,12 +17,12 @@ export function FlowsPage() {
         no UI, so the same flow runs in React Native.
       </PageHeader>
       <Showcase title="Onboarding" description="Choose “Just me” and the invite step disappears." item="onboarding">
-        <div className="rounded-2xl bg-card px-5 py-10 shadow-card *:mx-auto *:max-w-xl">
+        <div className="rounded-2xl bg-card px-5 py-10 shadow-card [--action-bar:var(--card)] [--page-x:1.25rem] *:mx-auto *:max-w-xl">
           <Onboarding onComplete={() => wait(1000)} onOpenWorkspace={() => toast.show({ title: "Opening workspace" })} />
         </div>
       </Showcase>
       <Showcase title="Checkout" description="The first payment is declined, so you can see the retry." item="checkout">
-        <div className="rounded-2xl bg-card p-5 shadow-card md:p-10">
+        <div className="rounded-2xl bg-card p-5 shadow-card [--action-bar:var(--card)] [--page-x:1.25rem] md:p-10">
         <Checkout
           currency="USD"
           countries={countries}
@@ -35,6 +35,7 @@ export function FlowsPage() {
             { id: "express", label: "Express", description: "Next working day", price: 12 },
           ]}
           payment={<Alert title="Payment fields go here">Drop in your provider's hosted card form.</Alert>}
+          reassurance="30-day returns and a 2-year warranty on lamps."
           onPlaceOrder={async () => {
             await wait(1000);
             attempts.current += 1;
